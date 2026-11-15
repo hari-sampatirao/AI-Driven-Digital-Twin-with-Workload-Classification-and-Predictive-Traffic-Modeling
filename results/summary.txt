@@ -1,0 +1,56 @@
+==============================================================================
+CHAPTER 3 (FINAL) HYPOTHESIS SUMMARY
+==============================================================================
+
+RQ1 - Structural recoverability of the CN/HN role (XGBoost, 8 request-time features)
+------------------------------------------------------------------------------
+  Macro F1 (held-out, n=4775)       : 0.9997
+  Majority-class reference macro F1            : 0.4165
+  Delta_F1 [95% moving-block CI, L=104]     : 0.5833 [0.5656, 0.6022]
+  H1(0) rejected: True | direction: anticipated | H1(a) supported: True | robust across sensitivity set: True
+  .90 benchmark (descriptive) exceeded         : True
+  Single-field rule gpu_request>0 macro F1     : 1.0000 (agreement with XGBoost 0.9998)
+  GPU-feature ablation macro F1                : 0.9997
+  Retrospective (+run_time_minutes) macro F1   : 0.9997
+  Top-3 SHAP                                   : ['cpu_request', 'gpu_request', 'gpu_cpu_ratio']
+  5-seed macro F1 mean/SD/CV                   : 0.9997 / 0.0000 / 0.00%
+
+RQ2 - Forecasting skill vs persistence (primary seed 42; n=4775 sequences)
+------------------------------------------------------------------------------
+  WAPE %             CPU       GPU      RDMA    Memory      Disk
+  persistence     40.027    56.181    67.520    41.740    37.490
+  LSTM            35.994    58.186    62.985    37.188    32.615
+  iTransformer    36.755    59.644    71.230    37.911    33.753
+  Block length (rule)                          : 13
+  H2a-1: 7/10 pairs with CI upper bound < 0 -> supported: False (robust: True)
+     LSTM/CPU               Delta=-4.033 [-5.124, -2.956] pp  skill=0.101  ok
+     LSTM/GPU               Delta=2.005 [1.025, 2.902] pp  skill=-0.036  FAIL
+     LSTM/RDMA              Delta=-4.535 [-6.859, -2.107] pp  skill=0.067  ok
+     LSTM/Memory            Delta=-4.552 [-5.653, -3.455] pp  skill=0.109  ok
+     LSTM/Disk              Delta=-4.875 [-5.986, -3.767] pp  skill=0.130  ok
+     iTransformer/CPU       Delta=-3.272 [-4.390, -2.103] pp  skill=0.082  ok
+     iTransformer/GPU       Delta=3.463 [2.553, 4.381] pp  skill=-0.062  FAIL
+     iTransformer/RDMA      Delta=3.709 [0.772, 6.931] pp  skill=-0.055  FAIL
+     iTransformer/Memory    Delta=-3.828 [-4.981, -2.634] pp  skill=0.092  ok
+     iTransformer/Disk      Delta=-3.737 [-5.036, -2.393] pp  skill=0.100  ok
+  H2a-2: Delta_RDMA (LSTM - iTransformer) = -8.244 [-9.771, -6.884] pp
+         H0 rejected: True | direction: contradicts | supported: False (robust: True)
+  Layer 3 forecaster (validation-tail WAPE)    : LSTM
+
+FGD pilot (A.3)
+------------------------------------------------------------------------------
+  segment 1: passed=True  T1 ratio=1.008  T2 ratio=1.003  F1=0  F2=0
+  Outcome: validated
+
+RQ3 - Operational efficiency (10 matched runs; framework validated)
+------------------------------------------------------------------------------
+  C3-U (framework utilization > every baseline in every run): False  (contradicted in some run: False)
+  C3-L (framework latency < every baseline in every run)    : False  (contradicted in some run: True)
+    vs Round-Robin            D_U mean=0.000pp (fw/base/tie runs 0/0/10)   D_L mean=-17.96s (0/10/0)
+    vs First-Fit-Decreasing   D_U mean=0.000pp (fw/base/tie runs 0/0/10)   D_L mean=-17.96s (0/10/0)
+    vs Utilization-Threshold  D_U mean=0.000pp (fw/base/tie runs 0/0/10)   D_L mean=-15.18s (0/10/0)
+  Descriptive vs Round-Robin (not decision criteria):
+    utilization improvement : -0.00% (reference >=18%)
+    latency reduction       : undefined% (reference >=42%; undefined in 10 runs)
+    energy-proxy reduction  : 0.01% (reference ~12%)
+  Runs use overlapping windows of one trace and are replicates; no p-values are computed.

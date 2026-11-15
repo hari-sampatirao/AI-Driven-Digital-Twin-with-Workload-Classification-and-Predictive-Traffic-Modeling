@@ -1,0 +1,2989 @@
+{
+  "environment": {
+    "python": "3.12.3",
+    "numpy": "1.26.4",
+    "pandas": "2.2.2",
+    "scipy": "1.13.1",
+    "statsmodels": "0.14.4",
+    "scikit-learn": "1.5.1",
+    "matplotlib": "3.9.2",
+    "seaborn": "0.13.2",
+    "xgboost": "3.0.3",
+    "tensorflow": "2.19.0",
+    "keras": "3.11.0",
+    "shap": "0.48.0"
+  },
+  "integrity": {
+    "n_train": 19096,
+    "n_imputed": 7280,
+    "n_heldout": 4775,
+    "n_pilot": 1631,
+    "n_evaluation": 3144,
+    "heldout_start_day": 23.0,
+    "passed": true
+  },
+  "screening": {
+    "iqr_outliers": {
+      "cpu_request": {
+        "n_flagged": 397,
+        "share": 0.02078969417679095,
+        "action": "retained (plausible workloads)"
+      },
+      "gpu_request": {
+        "n_flagged": 0,
+        "share": 0.0,
+        "action": "retained (plausible workloads)"
+      },
+      "rdma_request": {
+        "n_flagged": 1842,
+        "share": 0.09645999162128194,
+        "action": "retained (plausible workloads)"
+      },
+      "memory_request": {
+        "n_flagged": 426,
+        "share": 0.022308336824465858,
+        "action": "retained (plausible workloads)"
+      },
+      "disk_request": {
+        "n_flagged": 43,
+        "share": 0.0022517804775869293,
+        "action": "retained (plausible workloads)"
+      },
+      "gpu_cpu_ratio": {
+        "n_flagged": 103,
+        "share": 0.005393799748638458,
+        "action": "retained (plausible workloads)"
+      },
+      "cpu_memory_ratio": {
+        "n_flagged": 3632,
+        "share": 0.19019689987431923,
+        "action": "retained (plausible workloads)"
+      },
+      "memory_disk_ratio": {
+        "n_flagged": 330,
+        "share": 0.01728110599078341,
+        "action": "retained (plausible workloads)"
+      }
+    },
+    "adf": {
+      "cpu_request": {
+        "statistic": -13.606811147662121,
+        "p_value": 1.9064032896088985e-25,
+        "stationary_at_05": true
+      },
+      "gpu_request": {
+        "statistic": -13.611267783408122,
+        "p_value": 1.871238408110156e-25,
+        "stationary_at_05": true
+      },
+      "rdma_request": {
+        "statistic": -11.680039147030852,
+        "p_value": 1.7502673313681754e-21,
+        "stationary_at_05": true
+      },
+      "memory_request": {
+        "statistic": -13.857320299153255,
+        "p_value": 6.829803994942093e-26,
+        "stationary_at_05": true
+      },
+      "disk_request": {
+        "statistic": -11.33408059983051,
+        "p_value": 1.0945805349064204e-20,
+        "stationary_at_05": true
+      }
+    },
+    "vif": {
+      "cpu_request": 49.99184600469482,
+      "gpu_request": 6.959033855356847,
+      "rdma_request": 1.0409078990845653,
+      "memory_request": 52.27339831196982,
+      "disk_request": 5.618591473069733,
+      "gpu_cpu_ratio": 5.3436300245417225,
+      "cpu_memory_ratio": 1.4909824667009282,
+      "memory_disk_ratio": 18.34969055695179
+    },
+    "note": "Homoscedasticity is not assessed: the bootstrap comparisons do not require it."
+  },
+  "rq1": {
+    "n_heldout": 4775,
+    "heldout_hn_share": 0.286282722513089,
+    "features": [
+      "cpu_request",
+      "gpu_request",
+      "rdma_request",
+      "memory_request",
+      "disk_request",
+      "gpu_cpu_ratio",
+      "cpu_memory_ratio",
+      "memory_disk_ratio"
+    ],
+    "macro_f1": 0.9997437048132128,
+    "accuracy": 0.9997905759162303,
+    "roc_auc": 1.0,
+    "majority_class": 0,
+    "majority_macro_f1": 0.416473176096786,
+    "block_length_rule": {
+      "truncation_lag": 64,
+      "block_length": 104
+    },
+    "h1": {
+      "estimate": 0.5832705287164268,
+      "ci_low": 0.5655566344352972,
+      "ci_high": 0.6022143250749077,
+      "block_length": 104,
+      "h0_rejected": true,
+      "direction": "anticipated",
+      "supported": true,
+      "test": "paired moving-block bootstrap, 95% percentile CI, two-tailed",
+      "n_boot": 10000
+    },
+    "h1_robust": true,
+    "h1_sensitivity": {
+      "block_13": {
+        "estimate": 0.5832705287164268,
+        "ci_low": 0.573160927904081,
+        "ci_high": 0.5938316129834598,
+        "block_length": 13,
+        "h0_rejected": true,
+        "direction": "anticipated",
+        "supported": true
+      },
+      "block_26": {
+        "estimate": 0.5832705287164268,
+        "ci_low": 0.5711037830932163,
+        "ci_high": 0.5962787212787213,
+        "block_length": 26,
+        "h0_rejected": true,
+        "direction": "anticipated",
+        "supported": true
+      },
+      "block_52": {
+        "estimate": 0.5832705287164268,
+        "ci_low": 0.5681142177275431,
+        "ci_high": 0.6000074485098938,
+        "block_length": 52,
+        "h0_rejected": true,
+        "direction": "anticipated",
+        "supported": true
+      },
+      "block_104": {
+        "estimate": 0.5832705287164268,
+        "ci_low": 0.5655566344352972,
+        "ci_high": 0.6022143250749077,
+        "block_length": 104,
+        "h0_rejected": true,
+        "direction": "anticipated",
+        "supported": true
+      },
+      "application_cluster": {
+        "estimate": 0.5832705287164268,
+        "ci_low": 0.5607911371671804,
+        "ci_high": 0.6132219130398143,
+        "block_length": null,
+        "h0_rejected": true,
+        "direction": "anticipated",
+        "supported": true
+      },
+      "instance_level": {
+        "estimate": 0.5832705287164268,
+        "ci_low": 0.5789333892325634,
+        "ci_high": 0.5876923076923077,
+        "block_length": 1,
+        "h0_rejected": true,
+        "direction": "anticipated",
+        "supported": true
+      }
+    },
+    "benchmark_090": {
+      "value": 0.9,
+      "exceeded": true,
+      "role": "descriptive only"
+    },
+    "single_field_rule": {
+      "rule": "gpu_request > 0 -> HN",
+      "macro_f1": 1.0,
+      "delta_vs_majority": {
+        "estimate": 0.583526823903214,
+        "ci_low": 0.5658253347553028,
+        "ci_high": 0.6024495411419988,
+        "block_length": 104,
+        "h0_rejected": true,
+        "direction": "anticipated",
+        "supported": true
+      },
+      "agreement_with_xgboost": 0.9997905759162303
+    },
+    "gpu_feature_ablation": {
+      "features": [
+        "cpu_request",
+        "rdma_request",
+        "memory_request",
+        "disk_request",
+        "cpu_memory_ratio",
+        "memory_disk_ratio"
+      ],
+      "macro_f1": 0.9997437048132128,
+      "delta_vs_majority": {
+        "estimate": 0.5832705287164268,
+        "ci_low": 0.5655566344352972,
+        "ci_high": 0.6022143250749077,
+        "block_length": 104,
+        "h0_rejected": true,
+        "direction": "anticipated",
+        "supported": true
+      }
+    },
+    "retrospective_run_time": {
+      "features": [
+        "cpu_request",
+        "gpu_request",
+        "rdma_request",
+        "memory_request",
+        "disk_request",
+        "gpu_cpu_ratio",
+        "cpu_memory_ratio",
+        "memory_disk_ratio",
+        "run_time_minutes"
+      ],
+      "macro_f1": 0.9997437048132128,
+      "delta_vs_majority": {
+        "estimate": 0.5832705287164268,
+        "ci_low": 0.5655566344352972,
+        "ci_high": 0.6022143250749077,
+        "block_length": 104,
+        "h0_rejected": true,
+        "direction": "anticipated",
+        "supported": true
+      },
+      "note": "run_time_minutes is a post-outcome field; retrospective only"
+    },
+    "clustering_check": {
+      "all_features": {
+        "features": [
+          "cpu_request",
+          "gpu_request",
+          "rdma_request",
+          "memory_request",
+          "disk_request",
+          "gpu_cpu_ratio",
+          "cpu_memory_ratio",
+          "memory_disk_ratio"
+        ],
+        "silhouette": 0.5386125384863438,
+        "adjusted_rand_index": 1.0,
+        "cluster_role_agreement": 1.0
+      },
+      "without_gpu_features": {
+        "features": [
+          "cpu_request",
+          "rdma_request",
+          "memory_request",
+          "disk_request",
+          "cpu_memory_ratio",
+          "memory_disk_ratio"
+        ],
+        "silhouette": 0.3473266529635167,
+        "adjusted_rand_index": 0.21606000229919722,
+        "cluster_role_agreement": 0.7339233347297863
+      }
+    },
+    "shap_ranking": [
+      {
+        "feature": "cpu_request",
+        "mean_abs_shap": 7.431227684020996
+      },
+      {
+        "feature": "gpu_request",
+        "mean_abs_shap": 1.532705307006836
+      },
+      {
+        "feature": "gpu_cpu_ratio",
+        "mean_abs_shap": 0.3670259416103363
+      },
+      {
+        "feature": "rdma_request",
+        "mean_abs_shap": 0.0
+      },
+      {
+        "feature": "memory_request",
+        "mean_abs_shap": 0.0
+      },
+      {
+        "feature": "disk_request",
+        "mean_abs_shap": 0.0
+      },
+      {
+        "feature": "cpu_memory_ratio",
+        "mean_abs_shap": 0.0
+      },
+      {
+        "feature": "memory_disk_ratio",
+        "mean_abs_shap": 0.0
+      }
+    ],
+    "top3_shap_features": [
+      "cpu_request",
+      "gpu_request",
+      "gpu_cpu_ratio"
+    ],
+    "shap_expected_drivers_share": 0.2035944229586007,
+    "shap_expected_drivers_are_top3": false,
+    "confusion_matrix": [
+      [
+        3408,
+        0
+      ],
+      [
+        1,
+        1366
+      ]
+    ],
+    "seed_reproducibility": {
+      "by_seed": {
+        "42": 0.9997437048132128,
+        "43": 0.9997437048132128,
+        "44": 0.9997437048132128,
+        "45": 0.9997437048132128,
+        "46": 0.9997437048132128
+      },
+      "mean": 0.999743704813213,
+      "sd": 1.2412670766236366e-16,
+      "cv_pct": 1.2415852889571818e-14,
+      "cv_below_threshold": true
+    }
+  },
+  "rq2": {
+    "n_sequences": 4775,
+    "n_fit": 16221,
+    "n_validation_tail": 2863,
+    "primary_seed": 42,
+    "n_seeds": 5,
+    "dimensions": [
+      "CPU",
+      "GPU",
+      "RDMA",
+      "Memory",
+      "Disk"
+    ],
+    "metrics_primary_seed": {
+      "persistence": {
+        "wape": [
+          40.02727784860794,
+          56.181419166057054,
+          67.52008634128792,
+          41.73967800781901,
+          37.48999400025603
+        ],
+        "mape": [
+          95.228184991274,
+          null,
+          424.237445847449,
+          109.51137531985901,
+          45.5062959719228
+        ],
+        "mae": [
+          22.61780104712042,
+          0.16083769633507852,
+          9.433298429319372,
+          118.54785340314136,
+          101.8096335078534
+        ],
+        "rmse": [
+          41.533979024559706,
+          0.40104575341858256,
+          20.359676809580645,
+          211.96521175599642,
+          185.4145122725202
+        ]
+      },
+      "LSTM": {
+        "wape": [
+          35.99446741725741,
+          58.186004349492734,
+          62.98531004286988,
+          37.18793754799737,
+          32.61471705076696
+        ],
+        "mape": [
+          82.5832056129192,
+          null,
+          303.4662780401588,
+          92.82022383691367,
+          37.69155155470846
+        ],
+        "mae": [
+          20.339022451632935,
+          0.1665764773733122,
+          8.799740321633372,
+          105.62012883710612,
+          88.57009659372699
+        ],
+        "rmse": [
+          34.5784849175926,
+          0.38254031730200133,
+          17.085965237703633,
+          175.84897047166206,
+          152.02305473160118
+        ]
+      },
+      "iTransformer": {
+        "wape": [
+          36.754960283852654,
+          59.64428857086182,
+          71.22954364353723,
+          37.91125489656086,
+          33.75327983759598
+        ],
+        "mape": [
+          81.71340823940362,
+          null,
+          304.50365379053113,
+          93.51519636348148,
+          37.510558787831634
+        ],
+        "mae": [
+          20.768746311932958,
+          0.1707512931442264,
+          9.951550399052682,
+          107.6744743206863,
+          91.66203253940762
+        ],
+        "rmse": [
+          34.69062080785618,
+          0.38033619939842933,
+          17.71589227774007,
+          175.3140191517879,
+          155.47123739371847
+        ]
+      }
+    },
+    "block_length_rule": {
+      "truncation_lag": 2,
+      "block_length": 13
+    },
+    "h2a1": {
+      "pairs": {
+        "LSTM/CPU": {
+          "estimate": -4.032810431350527,
+          "ci_low": -5.123961833130245,
+          "ci_high": -2.9564337354408394,
+          "block_length": 13,
+          "success": true,
+          "skill": 0.10075155364308086
+        },
+        "LSTM/GPU": {
+          "estimate": 2.004585183435675,
+          "ci_low": 1.024719941130263,
+          "ci_high": 2.902231867842407,
+          "block_length": 13,
+          "success": false,
+          "skill": -0.03568057221037213
+        },
+        "LSTM/RDMA": {
+          "estimate": -4.53477629841805,
+          "ci_low": -6.858628418059761,
+          "ci_high": -2.1065497384129865,
+          "block_length": 13,
+          "success": true,
+          "skill": 0.06716188536099477
+        },
+        "LSTM/Memory": {
+          "estimate": -4.551740459821639,
+          "ci_low": -5.65327685014137,
+          "ci_high": -3.4547960647016964,
+          "block_length": 13,
+          "success": true,
+          "skill": 0.10905068455413025
+        },
+        "LSTM/Disk": {
+          "estimate": -4.875276949489066,
+          "ci_low": -5.985929095539362,
+          "ci_high": -3.7670618824964004,
+          "block_length": 13,
+          "success": true,
+          "skill": 0.1300420840146247
+        },
+        "iTransformer/CPU": {
+          "estimate": -3.2723175647552867,
+          "ci_low": -4.390327637394269,
+          "ci_high": -2.1033896895389157,
+          "block_length": 13,
+          "success": true,
+          "skill": 0.08175218852333443
+        },
+        "iTransformer/GPU": {
+          "estimate": 3.462869404804758,
+          "ci_low": 2.553164540054672,
+          "ci_high": 4.381408419814203,
+          "block_length": 13,
+          "success": false,
+          "skill": -0.06163727182770984
+        },
+        "iTransformer/RDMA": {
+          "estimate": 3.7094573022493007,
+          "ci_low": 0.7715865757337524,
+          "ci_high": 6.93136213306106,
+          "block_length": 13,
+          "success": false,
+          "skill": -0.05493857462651097
+        },
+        "iTransformer/Memory": {
+          "estimate": -3.828423111258143,
+          "ci_low": -4.98142079373651,
+          "ci_high": -2.6338857128611686,
+          "block_length": 13,
+          "success": true,
+          "skill": 0.0917214337528185
+        },
+        "iTransformer/Disk": {
+          "estimate": -3.7367141626600464,
+          "ci_low": -5.035654019693066,
+          "ci_high": -2.3934995359825333,
+          "block_length": 13,
+          "success": true,
+          "skill": 0.09967230623281853
+        }
+      },
+      "supported": false,
+      "n_success": 7,
+      "robust": true
+    },
+    "h2a1_robustness": {
+      "block_13": {
+        "pairs": {
+          "LSTM/CPU": {
+            "estimate": -4.032810431350527,
+            "ci_low": -5.123961833130245,
+            "ci_high": -2.9564337354408394,
+            "block_length": 13,
+            "success": true,
+            "skill": 0.10075155364308086
+          },
+          "LSTM/GPU": {
+            "estimate": 2.004585183435675,
+            "ci_low": 1.024719941130263,
+            "ci_high": 2.902231867842407,
+            "block_length": 13,
+            "success": false,
+            "skill": -0.03568057221037213
+          },
+          "LSTM/RDMA": {
+            "estimate": -4.53477629841805,
+            "ci_low": -6.858628418059761,
+            "ci_high": -2.1065497384129865,
+            "block_length": 13,
+            "success": true,
+            "skill": 0.06716188536099477
+          },
+          "LSTM/Memory": {
+            "estimate": -4.551740459821639,
+            "ci_low": -5.65327685014137,
+            "ci_high": -3.4547960647016964,
+            "block_length": 13,
+            "success": true,
+            "skill": 0.10905068455413025
+          },
+          "LSTM/Disk": {
+            "estimate": -4.875276949489066,
+            "ci_low": -5.985929095539362,
+            "ci_high": -3.7670618824964004,
+            "block_length": 13,
+            "success": true,
+            "skill": 0.1300420840146247
+          },
+          "iTransformer/CPU": {
+            "estimate": -3.2723175647552867,
+            "ci_low": -4.390327637394269,
+            "ci_high": -2.1033896895389157,
+            "block_length": 13,
+            "success": true,
+            "skill": 0.08175218852333443
+          },
+          "iTransformer/GPU": {
+            "estimate": 3.462869404804758,
+            "ci_low": 2.553164540054672,
+            "ci_high": 4.381408419814203,
+            "block_length": 13,
+            "success": false,
+            "skill": -0.06163727182770984
+          },
+          "iTransformer/RDMA": {
+            "estimate": 3.7094573022493007,
+            "ci_low": 0.7715865757337524,
+            "ci_high": 6.93136213306106,
+            "block_length": 13,
+            "success": false,
+            "skill": -0.05493857462651097
+          },
+          "iTransformer/Memory": {
+            "estimate": -3.828423111258143,
+            "ci_low": -4.98142079373651,
+            "ci_high": -2.6338857128611686,
+            "block_length": 13,
+            "success": true,
+            "skill": 0.0917214337528185
+          },
+          "iTransformer/Disk": {
+            "estimate": -3.7367141626600464,
+            "ci_low": -5.035654019693066,
+            "ci_high": -2.3934995359825333,
+            "block_length": 13,
+            "success": true,
+            "skill": 0.09967230623281853
+          }
+        },
+        "supported": false,
+        "n_success": 7
+      },
+      "block_26": {
+        "pairs": {
+          "LSTM/CPU": {
+            "estimate": -4.032810431350527,
+            "ci_low": -5.220068789355848,
+            "ci_high": -2.828000685284185,
+            "block_length": 26,
+            "success": true,
+            "skill": 0.10075155364308086
+          },
+          "LSTM/GPU": {
+            "estimate": 2.004585183435675,
+            "ci_low": 1.013941224890301,
+            "ci_high": 2.9176512302142346,
+            "block_length": 26,
+            "success": false,
+            "skill": -0.03568057221037213
+          },
+          "LSTM/RDMA": {
+            "estimate": -4.53477629841805,
+            "ci_low": -6.972180153149429,
+            "ci_high": -1.9232081996737047,
+            "block_length": 26,
+            "success": true,
+            "skill": 0.06716188536099477
+          },
+          "LSTM/Memory": {
+            "estimate": -4.551740459821639,
+            "ci_low": -5.762647080494744,
+            "ci_high": -3.3006597064209666,
+            "block_length": 26,
+            "success": true,
+            "skill": 0.10905068455413025
+          },
+          "LSTM/Disk": {
+            "estimate": -4.875276949489066,
+            "ci_low": -6.003704205537199,
+            "ci_high": -3.649289446209922,
+            "block_length": 26,
+            "success": true,
+            "skill": 0.1300420840146247
+          },
+          "iTransformer/CPU": {
+            "estimate": -3.2723175647552867,
+            "ci_low": -4.496975834393745,
+            "ci_high": -1.9526309974340281,
+            "block_length": 26,
+            "success": true,
+            "skill": 0.08175218852333443
+          },
+          "iTransformer/GPU": {
+            "estimate": 3.462869404804758,
+            "ci_low": 2.5638319634398976,
+            "ci_high": 4.389183326106274,
+            "block_length": 26,
+            "success": false,
+            "skill": -0.06163727182770984
+          },
+          "iTransformer/RDMA": {
+            "estimate": 3.7094573022493007,
+            "ci_low": 0.6881534754403046,
+            "ci_high": 7.147330784483515,
+            "block_length": 26,
+            "success": false,
+            "skill": -0.05493857462651097
+          },
+          "iTransformer/Memory": {
+            "estimate": -3.828423111258143,
+            "ci_low": -5.092102216568779,
+            "ci_high": -2.4562391638368006,
+            "block_length": 26,
+            "success": true,
+            "skill": 0.0917214337528185
+          },
+          "iTransformer/Disk": {
+            "estimate": -3.7367141626600464,
+            "ci_low": -5.103626610119148,
+            "ci_high": -2.2815400066399034,
+            "block_length": 26,
+            "success": true,
+            "skill": 0.09967230623281853
+          }
+        },
+        "supported": false,
+        "n_success": 7
+      },
+      "block_52": {
+        "pairs": {
+          "LSTM/CPU": {
+            "estimate": -4.032810431350527,
+            "ci_low": -5.283162660011028,
+            "ci_high": -2.626406562663594,
+            "block_length": 52,
+            "success": true,
+            "skill": 0.10075155364308086
+          },
+          "LSTM/GPU": {
+            "estimate": 2.004585183435675,
+            "ci_low": 0.9667457046863664,
+            "ci_high": 2.966502097186031,
+            "block_length": 52,
+            "success": false,
+            "skill": -0.03568057221037213
+          },
+          "LSTM/RDMA": {
+            "estimate": -4.53477629841805,
+            "ci_low": -7.5165284917666675,
+            "ci_high": -1.8540096207045964,
+            "block_length": 52,
+            "success": true,
+            "skill": 0.06716188536099477
+          },
+          "LSTM/Memory": {
+            "estimate": -4.551740459821639,
+            "ci_low": -5.839031411863044,
+            "ci_high": -3.072077875969567,
+            "block_length": 52,
+            "success": true,
+            "skill": 0.10905068455413025
+          },
+          "LSTM/Disk": {
+            "estimate": -4.875276949489066,
+            "ci_low": -6.097638828671608,
+            "ci_high": -3.5059052250620257,
+            "block_length": 52,
+            "success": true,
+            "skill": 0.1300420840146247
+          },
+          "iTransformer/CPU": {
+            "estimate": -3.2723175647552867,
+            "ci_low": -4.6056396380313815,
+            "ci_high": -1.7751964856781262,
+            "block_length": 52,
+            "success": true,
+            "skill": 0.08175218852333443
+          },
+          "iTransformer/GPU": {
+            "estimate": 3.462869404804758,
+            "ci_low": 2.51955388245146,
+            "ci_high": 4.398446192226995,
+            "block_length": 52,
+            "success": false,
+            "skill": -0.06163727182770984
+          },
+          "iTransformer/RDMA": {
+            "estimate": 3.7094573022493007,
+            "ci_low": 0.24701001603050174,
+            "ci_high": 7.302133693376645,
+            "block_length": 52,
+            "success": false,
+            "skill": -0.05493857462651097
+          },
+          "iTransformer/Memory": {
+            "estimate": -3.828423111258143,
+            "ci_low": -5.176444763767818,
+            "ci_high": -2.2361752674505744,
+            "block_length": 52,
+            "success": true,
+            "skill": 0.0917214337528185
+          },
+          "iTransformer/Disk": {
+            "estimate": -3.7367141626600464,
+            "ci_low": -5.21637725035584,
+            "ci_high": -2.123618101287726,
+            "block_length": 52,
+            "success": true,
+            "skill": 0.09967230623281853
+          }
+        },
+        "supported": false,
+        "n_success": 7
+      },
+      "block_104": {
+        "pairs": {
+          "LSTM/CPU": {
+            "estimate": -4.032810431350527,
+            "ci_low": -5.435772229811447,
+            "ci_high": -2.3034232382506796,
+            "block_length": 104,
+            "success": true,
+            "skill": 0.10075155364308086
+          },
+          "LSTM/GPU": {
+            "estimate": 2.004585183435675,
+            "ci_low": 0.8896528973972188,
+            "ci_high": 2.9878390878803205,
+            "block_length": 104,
+            "success": false,
+            "skill": -0.03568057221037213
+          },
+          "LSTM/RDMA": {
+            "estimate": -4.53477629841805,
+            "ci_low": -8.135264647941503,
+            "ci_high": -2.110902024705562,
+            "block_length": 104,
+            "success": true,
+            "skill": 0.06716188536099477
+          },
+          "LSTM/Memory": {
+            "estimate": -4.551740459821639,
+            "ci_low": -5.993392527058564,
+            "ci_high": -2.741161583930696,
+            "block_length": 104,
+            "success": true,
+            "skill": 0.10905068455413025
+          },
+          "LSTM/Disk": {
+            "estimate": -4.875276949489066,
+            "ci_low": -6.3115770440003764,
+            "ci_high": -3.3226006111940176,
+            "block_length": 104,
+            "success": true,
+            "skill": 0.1300420840146247
+          },
+          "iTransformer/CPU": {
+            "estimate": -3.2723175647552867,
+            "ci_low": -4.802911859258353,
+            "ci_high": -1.4258546366592828,
+            "block_length": 104,
+            "success": true,
+            "skill": 0.08175218852333443
+          },
+          "iTransformer/GPU": {
+            "estimate": 3.462869404804758,
+            "ci_low": 2.4738512462194358,
+            "ci_high": 4.42987352115413,
+            "block_length": 104,
+            "success": false,
+            "skill": -0.06163727182770984
+          },
+          "iTransformer/RDMA": {
+            "estimate": 3.7094573022493007,
+            "ci_low": -0.42723722362156275,
+            "ci_high": 6.914960309428914,
+            "block_length": 104,
+            "success": false,
+            "skill": -0.05493857462651097
+          },
+          "iTransformer/Memory": {
+            "estimate": -3.828423111258143,
+            "ci_low": -5.411872947870442,
+            "ci_high": -1.8763333871777945,
+            "block_length": 104,
+            "success": true,
+            "skill": 0.0917214337528185
+          },
+          "iTransformer/Disk": {
+            "estimate": -3.7367141626600464,
+            "ci_low": -5.38749852347468,
+            "ci_high": -1.8892427094011945,
+            "block_length": 104,
+            "success": true,
+            "skill": 0.09967230623281853
+          }
+        },
+        "supported": false,
+        "n_success": 7
+      }
+    },
+    "h2a2": {
+      "estimate": -8.24423360066735,
+      "ci_low": -9.770629826144145,
+      "ci_high": -6.88395641514275,
+      "block_length": 13,
+      "h0_rejected": true,
+      "direction": "contradicts",
+      "supported": false,
+      "effect_size": -0.13089137125872763,
+      "robust": true
+    },
+    "h2a2_robustness": {
+      "block_13": {
+        "estimate": -8.24423360066735,
+        "ci_low": -9.770629826144145,
+        "ci_high": -6.88395641514275,
+        "block_length": 13,
+        "h0_rejected": true,
+        "direction": "contradicts",
+        "supported": false,
+        "effect_size": -0.13089137125872763
+      },
+      "block_26": {
+        "estimate": -8.24423360066735,
+        "ci_low": -9.874083586255349,
+        "ci_high": -6.863694241586896,
+        "block_length": 26,
+        "h0_rejected": true,
+        "direction": "contradicts",
+        "supported": false,
+        "effect_size": -0.13089137125872763
+      },
+      "block_52": {
+        "estimate": -8.24423360066735,
+        "ci_low": -9.966321623744541,
+        "ci_high": -6.768307865323975,
+        "block_length": 52,
+        "h0_rejected": true,
+        "direction": "contradicts",
+        "supported": false,
+        "effect_size": -0.13089137125872763
+      },
+      "block_104": {
+        "estimate": -8.24423360066735,
+        "ci_low": -10.008131850481776,
+        "ci_high": -6.649644663459195,
+        "block_length": 104,
+        "h0_rejected": true,
+        "direction": "contradicts",
+        "supported": false,
+        "effect_size": -0.13089137125872763
+      }
+    },
+    "wilcoxon_sensitivity": {
+      "stride_13": {
+        "n_offsets": 13,
+        "n_per_offset": [
+          367,
+          368
+        ],
+        "median_p": 4.976195751922488e-09,
+        "share_p_below_05": 1.0,
+        "median_of_median_diff": -4.6756591796875,
+        "median_skewness": 2.5161608979404333,
+        "median_ljung_box_p": 0.5731158515869498
+      },
+      "stride_26": {
+        "n_offsets": 26,
+        "n_per_offset": [
+          183,
+          184
+        ],
+        "median_p": 1.549799736736825e-05,
+        "share_p_below_05": 1.0,
+        "median_of_median_diff": -5.323625355958939,
+        "median_skewness": 2.01499844102329,
+        "median_ljung_box_p": 0.653074600997988
+      },
+      "stride_52": {
+        "n_offsets": 52,
+        "n_per_offset": [
+          91,
+          92
+        ],
+        "median_p": 0.0030830740889314333,
+        "share_p_below_05": 0.8461538461538461,
+        "median_of_median_diff": -4.5358093827962875,
+        "median_skewness": 1.681415427847695,
+        "median_ljung_box_p": 0.6062291319131005
+      }
+    },
+    "mape_benchmark": {
+      "value": 5.0,
+      "role": "descriptive only",
+      "LSTM": {
+        "CPU": false,
+        "GPU": null,
+        "RDMA": false,
+        "Memory": false,
+        "Disk": false
+      },
+      "iTransformer": {
+        "CPU": false,
+        "GPU": null,
+        "RDMA": false,
+        "Memory": false,
+        "Disk": false
+      }
+    },
+    "seed_reproducibility_wape": {
+      "LSTM": {
+        "CPU": {
+          "by_seed": {
+            "42": 35.99446741725741,
+            "43": 36.171325681107646,
+            "44": 35.99104604285049,
+            "45": 35.90482514412688,
+            "46": 35.98623184389085
+          },
+          "mean": 36.00957922584665,
+          "sd": 0.09779094960865026,
+          "cv_pct": 0.27156926493175654,
+          "cv_below_threshold": true
+        },
+        "GPU": {
+          "by_seed": {
+            "42": 58.186004349492734,
+            "43": 58.572004025041615,
+            "44": 57.93337766062711,
+            "45": 58.05936349522328,
+            "46": 57.74088152952386
+          },
+          "mean": 58.098326211981714,
+          "sd": 0.3116692739472355,
+          "cv_pct": 0.5364513821104874,
+          "cv_below_threshold": true
+        },
+        "RDMA": {
+          "by_seed": {
+            "42": 62.98531004286988,
+            "43": 63.31752274693129,
+            "44": 63.75019572144065,
+            "45": 63.3240746143092,
+            "46": 63.102950773208775
+          },
+          "mean": 63.29601077975195,
+          "sd": 0.2921221571638571,
+          "cv_pct": 0.46151748517033775,
+          "cv_below_threshold": true
+        },
+        "Memory": {
+          "by_seed": {
+            "42": 37.18793754799737,
+            "43": 37.389807888156405,
+            "44": 37.13119237409171,
+            "45": 37.12365495968752,
+            "46": 37.08006601470842
+          },
+          "mean": 37.182531756928284,
+          "sd": 0.12205946805350373,
+          "cv_pct": 0.32827099792837583,
+          "cv_below_threshold": true
+        },
+        "Disk": {
+          "by_seed": {
+            "42": 32.61471705076696,
+            "43": 32.94362137177668,
+            "44": 32.687663579974796,
+            "45": 32.787459792058485,
+            "46": 32.79368815327869
+          },
+          "mean": 32.76542998957112,
+          "sd": 0.12429602677737979,
+          "cv_pct": 0.379351123476609,
+          "cv_below_threshold": true
+        }
+      },
+      "iTransformer": {
+        "CPU": {
+          "by_seed": {
+            "42": 36.754960283852654,
+            "43": 36.913712441018106,
+            "44": 36.53793388366669,
+            "45": 36.93795012024126,
+            "46": 36.78633201333075
+          },
+          "mean": 36.78617774842189,
+          "sd": 0.1596085218148462,
+          "cv_pct": 0.43388177729797794,
+          "cv_below_threshold": true
+        },
+        "GPU": {
+          "by_seed": {
+            "42": 59.64428857086182,
+            "43": 60.32104359187894,
+            "44": 59.72605837362986,
+            "45": 60.83459981027964,
+            "46": 60.39794440966373
+          },
+          "mean": 60.1847869512628,
+          "sd": 0.49719944013464185,
+          "cv_pct": 0.8261214591276534,
+          "cv_below_threshold": true
+        },
+        "RDMA": {
+          "by_seed": {
+            "42": 71.22954364353723,
+            "43": 70.91297245880556,
+            "44": 69.72977071171817,
+            "45": 71.31164718191425,
+            "46": 74.02272027737564
+          },
+          "mean": 71.44133085467016,
+          "sd": 1.57590004020378,
+          "cv_pct": 2.2058660181031082,
+          "cv_below_threshold": true
+        },
+        "Memory": {
+          "by_seed": {
+            "42": 37.91125489656086,
+            "43": 38.03979192295983,
+            "44": 37.852669413234466,
+            "45": 38.030616680655285,
+            "46": 37.93577881844538
+          },
+          "mean": 37.95402234637116,
+          "sd": 0.08008965358036911,
+          "cv_pct": 0.21101756448754003,
+          "cv_below_threshold": true
+        },
+        "Disk": {
+          "by_seed": {
+            "42": 33.75327983759598,
+            "43": 34.19666366325065,
+            "44": 34.032128592992976,
+            "45": 33.89614485587631,
+            "46": 34.36947358971009
+          },
+          "mean": 34.0495381078852,
+          "sd": 0.24269640770802645,
+          "cv_pct": 0.712774449212933,
+          "cv_below_threshold": true
+        }
+      }
+    },
+    "validation_tail_wape": {
+      "LSTM": 47.4636432099078,
+      "iTransformer": 50.23334306446533
+    },
+    "layer3_forecaster": "LSTM"
+  },
+  "frozen_layer12": {
+    "file": "frozen_layer12.npz",
+    "sha256": "74241fee7fac0b6bea63f6d82e00337d6f9b050e5341a93e9a36c680febf5c27"
+  },
+  "pilot": {
+    "logged_at": "2026-11-15T15:36:47.978746+00:00",
+    "frozen_layer12_checksums": {
+      "file": "frozen_layer12.npz",
+      "sha256": "74241fee7fac0b6bea63f6d82e00337d6f9b050e5341a93e9a36c680febf5c27"
+    },
+    "pools": {
+      "HN": {
+        "node_capacity": [
+          96.0,
+          8.0,
+          400.0,
+          960.0,
+          5440.0
+        ],
+        "n_nodes": 460
+      },
+      "CN": {
+        "node_capacity": [
+          768.0,
+          0.0,
+          800.0,
+          3840.0,
+          5440.0
+        ],
+        "n_nodes": 557
+      }
+    },
+    "tolerances": {
+      "T1": 1.05,
+      "T2": 1.1,
+      "offset": 0.01,
+      "transient_fraction": 0.25,
+      "min_placements": 20
+    },
+    "cycles": [
+      {
+        "segment": 1,
+        "positions": [
+          1,
+          400
+        ],
+        "start_day": 23.0,
+        "n_initial_state": 8255,
+        "n_post_transient_placements": {
+          "candidate": 77,
+          "reference": 77
+        },
+        "F1_over_allocations": {
+          "candidate": 0,
+          "reference": 0
+        },
+        "F2_never_started": {
+          "candidate": 0,
+          "reference": 0
+        },
+        "T1": {
+          "candidate_mean": 0.06036788516790119,
+          "reference_mean": 0.05982683816609649,
+          "ratio": 1.0077484104395178,
+          "tolerance": 1.05,
+          "pass": true
+        },
+        "T2": {
+          "candidate_p95": 0.09045876385336746,
+          "reference_p95": 0.09019396472719524,
+          "ratio": 1.0026428650357655,
+          "tolerance": 1.1,
+          "pass": true
+        },
+        "defined": true,
+        "passed": true,
+        "oracle_diagnostic_mean": 0.059665778238172755,
+        "revision_applied": null
+      }
+    ],
+    "validated": true,
+    "outcome": "validated"
+  },
+  "rq3": {
+    "framework": "Forecast-FGD",
+    "framework_label": "validated",
+    "baselines": [
+      "Round-Robin",
+      "First-Fit-Decreasing",
+      "Utilization-Threshold"
+    ],
+    "ablation": "Reactive-FGD",
+    "seeds": [
+      42,
+      43,
+      44,
+      45,
+      46,
+      47,
+      48,
+      49,
+      50,
+      51
+    ],
+    "sizing_target": 0.9,
+    "runs": [
+      {
+        "seed": 42,
+        "start_day": 26.547912097111926,
+        "end_day": 30.547912097111926,
+        "pools": {
+          "HN": {
+            "node_capacity": [
+              96.0,
+              8.0,
+              400.0,
+              960.0,
+              5440.0
+            ],
+            "n_nodes": 462
+          },
+          "CN": {
+            "node_capacity": [
+              768.0,
+              0.0,
+              800.0,
+              3840.0,
+              5440.0
+            ],
+            "n_nodes": 575
+          }
+        },
+        "n_initial": 8811,
+        "n_arrivals": 1797,
+        "schedulers": {
+          "Round-Robin": {
+            "utilization_pct": 89.49143162535299,
+            "latency_s": 0.0,
+            "latency_p95_s": 0.0,
+            "share_delayed": 0.0,
+            "energy_proxy": 80681.91268191268,
+            "active_hn_node_hours": 38808.0,
+            "over_allocations": 0,
+            "never_started": 0
+          },
+          "First-Fit-Decreasing": {
+            "utilization_pct": 89.49143162535299,
+            "latency_s": 0.0,
+            "latency_p95_s": 0.0,
+            "share_delayed": 0.0,
+            "energy_proxy": 73358.15696765446,
+            "active_hn_node_hours": 35285.2735014418,
+            "over_allocations": 0,
+            "never_started": 0
+          },
+          "Utilization-Threshold": {
+            "utilization_pct": 89.49143162535299,
+            "latency_s": 1.4596443228454172,
+            "latency_p95_s": 0.0,
+            "share_delayed": 0.002051983584131327,
+            "energy_proxy": 80681.91268191268,
+            "active_hn_node_hours": 38808.0,
+            "over_allocations": 0,
+            "never_started": 0
+          },
+          "Reactive-FGD": {
+            "utilization_pct": 89.49143162535299,
+            "latency_s": 13.890560875512996,
+            "latency_p95_s": 0.0,
+            "share_delayed": 0.005471956224350205,
+            "energy_proxy": 80679.676022176,
+            "active_hn_node_hours": 38806.924166666664,
+            "over_allocations": 0,
+            "never_started": 0
+          },
+          "Forecast-FGD": {
+            "utilization_pct": 89.49143162535299,
+            "latency_s": 15.650478796169631,
+            "latency_p95_s": 0.0,
+            "share_delayed": 0.006155950752393981,
+            "energy_proxy": 80679.12681912682,
+            "active_hn_node_hours": 38806.66,
+            "over_allocations": 0,
+            "never_started": 0
+          }
+        }
+      },
+      {
+        "seed": 43,
+        "start_day": 26.304598525401822,
+        "end_day": 30.304598525401822,
+        "pools": {
+          "HN": {
+            "node_capacity": [
+              96.0,
+              8.0,
+              400.0,
+              960.0,
+              5440.0
+            ],
+            "n_nodes": 462
+          },
+          "CN": {
+            "node_capacity": [
+              768.0,
+              0.0,
+              800.0,
+              3840.0,
+              5440.0
+            ],
+            "n_nodes": 573
+          }
+        },
+        "n_initial": 8834,
+        "n_arrivals": 1659,
+        "schedulers": {
+          "Round-Robin": {
+            "utilization_pct": 89.43668196462038,
+            "latency_s": 0.0,
+            "latency_p95_s": 0.0,
+            "share_delayed": 0.0,
+            "energy_proxy": 112813.95348837212,
+            "active_hn_node_hours": 38808.00000000001,
+            "over_allocations": 0,
+            "never_started": 0
+          },
+          "First-Fit-Decreasing": {
+            "utilization_pct": 89.43668196462038,
+            "latency_s": 0.0,
+            "latency_p95_s": 0.0,
+            "share_delayed": 0.0,
+            "energy_proxy": 102557.56247965971,
+            "active_hn_node_hours": 35279.80149300294,
+            "over_allocations": 0,
+            "never_started": 0
+          },
+          "Utilization-Threshold": {
+            "utilization_pct": 89.43668196462038,
+            "latency_s": 0.7589784517158819,
+            "latency_p95_s": 0.0,
+            "share_delayed": 0.0023942537909018356,
+            "energy_proxy": 112813.95348837212,
+            "active_hn_node_hours": 38808.00000000001,
+            "over_allocations": 0,
+            "never_started": 0
+          },
+          "Reactive-FGD": {
+            "utilization_pct": 89.43668196462038,
+            "latency_s": 9.584996009577015,
+            "latency_p95_s": 0.0,
+            "share_delayed": 0.007182761372705506,
+            "energy_proxy": 112806.99127906979,
+            "active_hn_node_hours": 38805.60500000001,
+            "over_allocations": 0,
+            "never_started": 0
+          },
+          "Forecast-FGD": {
+            "utilization_pct": 89.43668196462038,
+            "latency_s": 8.14365522745411,
+            "latency_p95_s": 0.0,
+            "share_delayed": 0.006384676775738229,
+            "energy_proxy": 112806.2233527132,
+            "active_hn_node_hours": 38805.34083333334,
+            "over_allocations": 0,
+            "never_started": 0
+          }
+        }
+      },
+      {
+        "seed": 44,
+        "start_day": 25.245131019347745,
+        "end_day": 29.245131019347745,
+        "pools": {
+          "HN": {
+            "node_capacity": [
+              96.0,
+              8.0,
+              400.0,
+              960.0,
+              5440.0
+            ],
+            "n_nodes": 464
+          },
+          "CN": {
+            "node_capacity": [
+              768.0,
+              0.0,
+              800.0,
+              3840.0,
+              5440.0
+            ],
+            "n_nodes": 570
+          }
+        },
+        "n_initial": 8755,
+        "n_arrivals": 2257,
+        "schedulers": {
+          "Round-Robin": {
+            "utilization_pct": 89.1865680802997,
+            "latency_s": 0.0,
+            "latency_p95_s": 0.0,
+            "share_delayed": 0.0,
+            "energy_proxy": 94601.94174757281,
+            "active_hn_node_hours": 38976.0,
+            "over_allocations": 0,
+            "never_started": 0
+          },
+          "First-Fit-Decreasing": {
+            "utilization_pct": 89.1865680802997,
+            "latency_s": 0.0,
+            "latency_p95_s": 0.0,
+            "share_delayed": 0.0,
+            "energy_proxy": 85868.9455231931,
+            "active_hn_node_hours": 35378.00555555556,
+            "over_allocations": 0,
+            "never_started": 0
+          },
+          "Utilization-Threshold": {
+            "utilization_pct": 89.1865680802997,
+            "latency_s": 7.4589450788472,
+            "latency_p95_s": 0.0,
+            "share_delayed": 0.005981511691136488,
+            "energy_proxy": 94601.94174757281,
+            "active_hn_node_hours": 38976.0,
+            "over_allocations": 0,
+            "never_started": 0
+          },
+          "Reactive-FGD": {
+            "utilization_pct": 89.1865680802997,
+            "latency_s": 81.5981728031891,
+            "latency_p95_s": 0.0,
+            "share_delayed": 0.01468189233278956,
+            "energy_proxy": 94595.88457389428,
+            "active_hn_node_hours": 38973.50444444444,
+            "over_allocations": 0,
+            "never_started": 0
+          },
+          "Forecast-FGD": {
+            "utilization_pct": 89.1865680802997,
+            "latency_s": 38.18436094892048,
+            "latency_p95_s": 0.0,
+            "share_delayed": 0.013594344752582926,
+            "energy_proxy": 94595.88457389428,
+            "active_hn_node_hours": 38973.50444444444,
+            "over_allocations": 0,
+            "never_started": 0
+          }
+        }
+      },
+      {
+        "seed": 45,
+        "start_day": 26.146261313895014,
+        "end_day": 30.146261313895014,
+        "pools": {
+          "HN": {
+            "node_capacity": [
+              96.0,
+              8.0,
+              400.0,
+              960.0,
+              5440.0
+            ],
+            "n_nodes": 462
+          },
+          "CN": {
+            "node_capacity": [
+              768.0,
+              0.0,
+              800.0,
+              3840.0,
+              5440.0
+            ],
+            "n_nodes": 573
+          }
+        },
+        "n_initial": 8820,
+        "n_arrivals": 1715,
+        "schedulers": {
+          "Round-Robin": {
+            "utilization_pct": 89.45732697647483,
+            "latency_s": 0.0,
+            "latency_p95_s": 0.0,
+            "share_delayed": 0.0,
+            "energy_proxy": 104042.89544235925,
+            "active_hn_node_hours": 38808.0,
+            "over_allocations": 0,
+            "never_started": 0
+          },
+          "First-Fit-Decreasing": {
+            "utilization_pct": 89.45732697647483,
+            "latency_s": 0.0,
+            "latency_p95_s": 0.0,
+            "share_delayed": 0.0,
+            "energy_proxy": 94591.56240691093,
+            "active_hn_node_hours": 35282.65277777778,
+            "over_allocations": 0,
+            "never_started": 0
+          },
+          "Utilization-Threshold": {
+            "utilization_pct": 89.45732697647483,
+            "latency_s": 0.7423887587822015,
+            "latency_p95_s": 0.0,
+            "share_delayed": 0.00234192037470726,
+            "energy_proxy": 104042.89544235925,
+            "active_hn_node_hours": 38808.0,
+            "over_allocations": 0,
+            "never_started": 0
+          },
+          "Reactive-FGD": {
+            "utilization_pct": 89.45732697647483,
+            "latency_s": 16.849336455893834,
+            "latency_p95_s": 0.0,
+            "share_delayed": 0.00858704137392662,
+            "energy_proxy": 104035.3582067322,
+            "active_hn_node_hours": 38805.18861111111,
+            "over_allocations": 0,
+            "never_started": 0
+          },
+          "Forecast-FGD": {
+            "utilization_pct": 89.45732697647483,
+            "latency_s": 7.581576893052303,
+            "latency_p95_s": 0.0,
+            "share_delayed": 0.00546448087431694,
+            "energy_proxy": 104035.3582067322,
+            "active_hn_node_hours": 38805.18861111111,
+            "over_allocations": 0,
+            "never_started": 0
+          }
+        }
+      },
+      {
+        "seed": 46,
+        "start_day": 26.811208553380624,
+        "end_day": 30.811208553380624,
+        "pools": {
+          "HN": {
+            "node_capacity": [
+              96.0,
+              8.0,
+              400.0,
+              960.0,
+              5440.0
+            ],
+            "n_nodes": 462
+          },
+          "CN": {
+            "node_capacity": [
+              768.0,
+              0.0,
+              800.0,
+              3840.0,
+              5440.0
+            ],
+            "n_nodes": 575
+          }
+        },
+        "n_initial": 8785,
+        "n_arrivals": 1663,
+        "schedulers": {
+          "Round-Robin": {
+            "utilization_pct": 89.53632615699524,
+            "latency_s": 0.0,
+            "latency_p95_s": 0.0,
+            "share_delayed": 0.0,
+            "energy_proxy": 78400.00000000001,
+            "active_hn_node_hours": 38808.00000000001,
+            "over_allocations": 0,
+            "never_started": 0
+          },
+          "First-Fit-Decreasing": {
+            "utilization_pct": 89.53632615699524,
+            "latency_s": 0.0,
+            "latency_p95_s": 0.0,
+            "share_delayed": 0.0,
+            "energy_proxy": 71327.86097476781,
+            "active_hn_node_hours": 35307.29118251007,
+            "over_allocations": 0,
+            "never_started": 0
+          },
+          "Utilization-Threshold": {
+            "utilization_pct": 89.53632615699524,
+            "latency_s": 0.4933705512909979,
+            "latency_p95_s": 0.0,
+            "share_delayed": 0.0013956734124214933,
+            "energy_proxy": 78400.00000000001,
+            "active_hn_node_hours": 38808.00000000001,
+            "over_allocations": 0,
+            "never_started": 0
+          },
+          "Reactive-FGD": {
+            "utilization_pct": 89.53632615699524,
+            "latency_s": 16.07536636427076,
+            "latency_p95_s": 0.0,
+            "share_delayed": 0.005582693649685973,
+            "energy_proxy": 78400.00000000001,
+            "active_hn_node_hours": 38808.00000000001,
+            "over_allocations": 0,
+            "never_started": 0
+          },
+          "Forecast-FGD": {
+            "utilization_pct": 89.53632615699524,
+            "latency_s": 11.58967201674808,
+            "latency_p95_s": 0.0,
+            "share_delayed": 0.004884856943475227,
+            "energy_proxy": 78400.0,
+            "active_hn_node_hours": 38808.0,
+            "over_allocations": 0,
+            "never_started": 0
+          }
+        }
+      },
+      {
+        "seed": 47,
+        "start_day": 26.48360398928512,
+        "end_day": 30.48360398928512,
+        "pools": {
+          "HN": {
+            "node_capacity": [
+              96.0,
+              8.0,
+              400.0,
+              960.0,
+              5440.0
+            ],
+            "n_nodes": 462
+          },
+          "CN": {
+            "node_capacity": [
+              768.0,
+              0.0,
+              800.0,
+              3840.0,
+              5440.0
+            ],
+            "n_nodes": 574
+          }
+        },
+        "n_initial": 8834,
+        "n_arrivals": 1842,
+        "schedulers": {
+          "Round-Robin": {
+            "utilization_pct": 89.47266520424304,
+            "latency_s": 0.0,
+            "latency_p95_s": 0.0,
+            "share_delayed": 0.0,
+            "energy_proxy": 82220.33898305085,
+            "active_hn_node_hours": 38808.0,
+            "over_allocations": 0,
+            "never_started": 0
+          },
+          "First-Fit-Decreasing": {
+            "utilization_pct": 89.47266520424304,
+            "latency_s": 0.0,
+            "latency_p95_s": 0.0,
+            "share_delayed": 0.0,
+            "energy_proxy": 74751.26045747909,
+            "active_hn_node_hours": 35282.59493593013,
+            "over_allocations": 0,
+            "never_started": 0
+          },
+          "Utilization-Threshold": {
+            "utilization_pct": 89.47266520424304,
+            "latency_s": 0.6554100620261888,
+            "latency_p95_s": 0.0,
+            "share_delayed": 0.002067539627842867,
+            "energy_proxy": 82220.33898305085,
+            "active_hn_node_hours": 38808.0,
+            "over_allocations": 0,
+            "never_started": 0
+          },
+          "Reactive-FGD": {
+            "utilization_pct": 89.47266520424304,
+            "latency_s": 8.534114403859407,
+            "latency_p95_s": 0.0,
+            "share_delayed": 0.005513439007580979,
+            "energy_proxy": 82218.05967514124,
+            "active_hn_node_hours": 38806.924166666664,
+            "over_allocations": 0,
+            "never_started": 0
+          },
+          "Forecast-FGD": {
+            "utilization_pct": 89.47266520424304,
+            "latency_s": 35.50007948019689,
+            "latency_p95_s": 0.0,
+            "share_delayed": 0.00895933838731909,
+            "energy_proxy": 82217.5,
+            "active_hn_node_hours": 38806.66,
+            "over_allocations": 0,
+            "never_started": 0
+          }
+        }
+      },
+      {
+        "seed": 48,
+        "start_day": 25.775399744571185,
+        "end_day": 29.775399744571185,
+        "pools": {
+          "HN": {
+            "node_capacity": [
+              96.0,
+              8.0,
+              400.0,
+              960.0,
+              5440.0
+            ],
+            "n_nodes": 463
+          },
+          "CN": {
+            "node_capacity": [
+              768.0,
+              0.0,
+              800.0,
+              3840.0,
+              5440.0
+            ],
+            "n_nodes": 572
+          }
+        },
+        "n_initial": 8844,
+        "n_arrivals": 1882,
+        "schedulers": {
+          "Round-Robin": {
+            "utilization_pct": 89.30110947651293,
+            "latency_s": 0.0,
+            "latency_p95_s": 0.0,
+            "share_delayed": 0.0,
+            "energy_proxy": 108636.87150837989,
+            "active_hn_node_hours": 38892.0,
+            "over_allocations": 0,
+            "never_started": 0
+          },
+          "First-Fit-Decreasing": {
+            "utilization_pct": 89.30110947651293,
+            "latency_s": 0.0,
+            "latency_p95_s": 0.0,
+            "share_delayed": 0.0,
+            "energy_proxy": 98731.90678310758,
+            "active_hn_node_hours": 35346.02262835251,
+            "over_allocations": 0,
+            "never_started": 0
+          },
+          "Utilization-Threshold": {
+            "utilization_pct": 89.30110947651293,
+            "latency_s": 8.173201334870631,
+            "latency_p95_s": 0.0,
+            "share_delayed": 0.0032258064516129032,
+            "energy_proxy": 108636.87150837989,
+            "active_hn_node_hours": 38892.0,
+            "over_allocations": 0,
+            "never_started": 0
+          },
+          "Reactive-FGD": {
+            "utilization_pct": 89.30110947651292,
+            "latency_s": 21.178362625193213,
+            "latency_p95_s": 0.0,
+            "share_delayed": 0.008387096774193548,
+            "energy_proxy": 108629.01846679082,
+            "active_hn_node_hours": 38889.18861111111,
+            "over_allocations": 0,
+            "never_started": 0
+          },
+          "Forecast-FGD": {
+            "utilization_pct": 89.30110947651292,
+            "latency_s": 18.399007786483534,
+            "latency_p95_s": 0.0,
+            "share_delayed": 0.007741935483870968,
+            "energy_proxy": 108628.28057107386,
+            "active_hn_node_hours": 38888.92444444444,
+            "over_allocations": 0,
+            "never_started": 0
+          }
+        }
+      },
+      {
+        "seed": 49,
+        "start_day": 25.72570838455227,
+        "end_day": 29.72570838455227,
+        "pools": {
+          "HN": {
+            "node_capacity": [
+              96.0,
+              8.0,
+              400.0,
+              960.0,
+              5440.0
+            ],
+            "n_nodes": 464
+          },
+          "CN": {
+            "node_capacity": [
+              768.0,
+              0.0,
+              800.0,
+              3840.0,
+              5440.0
+            ],
+            "n_nodes": 572
+          }
+        },
+        "n_initial": 8871,
+        "n_arrivals": 2048,
+        "schedulers": {
+          "Round-Robin": {
+            "utilization_pct": 89.11435394876598,
+            "latency_s": 0.0,
+            "latency_p95_s": 0.0,
+            "share_delayed": 0.0,
+            "energy_proxy": 107371.90082644628,
+            "active_hn_node_hours": 38976.0,
+            "over_allocations": 0,
+            "never_started": 0
+          },
+          "First-Fit-Decreasing": {
+            "utilization_pct": 89.11435394876598,
+            "latency_s": 0.0,
+            "latency_p95_s": 0.0,
+            "share_delayed": 0.0,
+            "energy_proxy": 97430.67952249771,
+            "active_hn_node_hours": 35367.33666666667,
+            "over_allocations": 0,
+            "never_started": 0
+          },
+          "Utilization-Threshold": {
+            "utilization_pct": 89.11435394876598,
+            "latency_s": 5.048239406105547,
+            "latency_p95_s": 0.0,
+            "share_delayed": 0.003190810465858328,
+            "energy_proxy": 107371.90082644628,
+            "active_hn_node_hours": 38976.0,
+            "over_allocations": 0,
+            "never_started": 0
+          },
+          "Reactive-FGD": {
+            "utilization_pct": 89.11435394876597,
+            "latency_s": 21.75877472878111,
+            "latency_p95_s": 0.0,
+            "share_delayed": 0.008934269304403318,
+            "energy_proxy": 107364.15595347412,
+            "active_hn_node_hours": 38973.18861111111,
+            "over_allocations": 0,
+            "never_started": 0
+          },
+          "Forecast-FGD": {
+            "utilization_pct": 89.11435394876597,
+            "latency_s": 17.86662412252712,
+            "latency_p95_s": 0.0,
+            "share_delayed": 0.008934269304403318,
+            "energy_proxy": 107363.42822161004,
+            "active_hn_node_hours": 38972.92444444444,
+            "over_allocations": 0,
+            "never_started": 0
+          }
+        }
+      },
+      {
+        "seed": 50,
+        "start_day": 26.574845383773248,
+        "end_day": 30.574845383773244,
+        "pools": {
+          "HN": {
+            "node_capacity": [
+              96.0,
+              8.0,
+              400.0,
+              960.0,
+              5440.0
+            ],
+            "n_nodes": 463
+          },
+          "CN": {
+            "node_capacity": [
+              768.0,
+              0.0,
+              800.0,
+              3840.0,
+              5440.0
+            ],
+            "n_nodes": 575
+          }
+        },
+        "n_initial": 8819,
+        "n_arrivals": 1718,
+        "schedulers": {
+          "Round-Robin": {
+            "utilization_pct": 89.30564255221462,
+            "latency_s": 0.0,
+            "latency_p95_s": 0.0,
+            "share_delayed": 0.0,
+            "energy_proxy": 83102.56410256411,
+            "active_hn_node_hours": 38892.0,
+            "over_allocations": 0,
+            "never_started": 0
+          },
+          "First-Fit-Decreasing": {
+            "utilization_pct": 89.30564255221462,
+            "latency_s": 0.0,
+            "latency_p95_s": 0.0,
+            "share_delayed": 0.0,
+            "energy_proxy": 75397.26474427705,
+            "active_hn_node_hours": 35285.91990032166,
+            "over_allocations": 0,
+            "never_started": 0
+          },
+          "Utilization-Threshold": {
+            "utilization_pct": 89.30564255221462,
+            "latency_s": 2.531767955801105,
+            "latency_p95_s": 0.0,
+            "share_delayed": 0.0020718232044198894,
+            "energy_proxy": 83102.56410256411,
+            "active_hn_node_hours": 38892.0,
+            "over_allocations": 0,
+            "never_started": 0
+          },
+          "Reactive-FGD": {
+            "utilization_pct": 89.30564255221462,
+            "latency_s": 13.523480662983426,
+            "latency_p95_s": 0.0,
+            "share_delayed": 0.006215469613259668,
+            "energy_proxy": 83100.26531339031,
+            "active_hn_node_hours": 38890.924166666664,
+            "over_allocations": 0,
+            "never_started": 0
+          },
+          "Forecast-FGD": {
+            "utilization_pct": 89.30564255221462,
+            "latency_s": 14.314226519337016,
+            "latency_p95_s": 0.0,
+            "share_delayed": 0.0055248618784530384,
+            "energy_proxy": 83099.70085470086,
+            "active_hn_node_hours": 38890.66,
+            "over_allocations": 0,
+            "never_started": 0
+          }
+        }
+      },
+      {
+        "seed": 51,
+        "start_day": 26.884882392540835,
+        "end_day": 30.884882392540835,
+        "pools": {
+          "HN": {
+            "node_capacity": [
+              96.0,
+              8.0,
+              400.0,
+              960.0,
+              5440.0
+            ],
+            "n_nodes": 462
+          },
+          "CN": {
+            "node_capacity": [
+              768.0,
+              0.0,
+              800.0,
+              3840.0,
+              5440.0
+            ],
+            "n_nodes": 575
+          }
+        },
+        "n_initial": 8729,
+        "n_arrivals": 1650,
+        "schedulers": {
+          "Round-Robin": {
+            "utilization_pct": 89.54492045067427,
+            "latency_s": 0.0,
+            "latency_p95_s": 0.0,
+            "share_delayed": 0.0,
+            "energy_proxy": 78878.0487804878,
+            "active_hn_node_hours": 38808.0,
+            "over_allocations": 0,
+            "never_started": 0
+          },
+          "First-Fit-Decreasing": {
+            "utilization_pct": 89.54492045067427,
+            "latency_s": 0.0,
+            "latency_p95_s": 0.0,
+            "share_delayed": 0.0,
+            "energy_proxy": 71530.06625726182,
+            "active_hn_node_hours": 35192.792598572814,
+            "over_allocations": 0,
+            "never_started": 0
+          },
+          "Utilization-Threshold": {
+            "utilization_pct": 89.54492045067427,
+            "latency_s": 0.5024875621890548,
+            "latency_p95_s": 0.0,
+            "share_delayed": 0.0014214641080312722,
+            "energy_proxy": 78878.0487804878,
+            "active_hn_node_hours": 38808.0,
+            "over_allocations": 0,
+            "never_started": 0
+          },
+          "Reactive-FGD": {
+            "utilization_pct": 89.54492045067427,
+            "latency_s": 12.181236673773988,
+            "latency_p95_s": 0.0,
+            "share_delayed": 0.004975124378109453,
+            "energy_proxy": 78875.86212737126,
+            "active_hn_node_hours": 38806.924166666664,
+            "over_allocations": 0,
+            "never_started": 0
+          },
+          "Forecast-FGD": {
+            "utilization_pct": 89.54492045067427,
+            "latency_s": 12.405828002842929,
+            "latency_p95_s": 0.0,
+            "share_delayed": 0.0042643923240938165,
+            "energy_proxy": 78875.32407407407,
+            "active_hn_node_hours": 38806.65944444444,
+            "over_allocations": 0,
+            "never_started": 0
+          }
+        }
+      }
+    ],
+    "n_runs": 10,
+    "C3_U": {
+      "met": false,
+      "contradicted": false
+    },
+    "C3_L": {
+      "met": false,
+      "contradicted": true
+    },
+    "paired_differences": {
+      "Round-Robin": {
+        "D_U": {
+          "by_run": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "mean": 0.0,
+          "median": 0.0,
+          "min": 0.0,
+          "max": 0.0,
+          "runs_favor_framework": 0,
+          "runs_favor_baseline": 0,
+          "runs_tied": 10,
+          "bootstrap_mean_ci": [
+            0.0,
+            0.0
+          ],
+          "bootstrap_note": "conditional on treating the runs as exchangeable"
+        },
+        "D_L": {
+          "by_run": [
+            -15.650478796169631,
+            -8.14365522745411,
+            -38.18436094892048,
+            -7.581576893052303,
+            -11.58967201674808,
+            -35.50007948019689,
+            -18.399007786483534,
+            -17.86662412252712,
+            -14.314226519337016,
+            -12.405828002842929
+          ],
+          "mean": -17.963550979373206,
+          "median": -14.982352657753324,
+          "min": -38.18436094892048,
+          "max": -7.581576893052303,
+          "runs_favor_framework": 0,
+          "runs_favor_baseline": 10,
+          "runs_tied": 0,
+          "bootstrap_mean_ci": [
+            -24.820537303901713,
+            -12.392322725830532
+          ],
+          "bootstrap_note": "conditional on treating the runs as exchangeable"
+        }
+      },
+      "First-Fit-Decreasing": {
+        "D_U": {
+          "by_run": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "mean": 0.0,
+          "median": 0.0,
+          "min": 0.0,
+          "max": 0.0,
+          "runs_favor_framework": 0,
+          "runs_favor_baseline": 0,
+          "runs_tied": 10,
+          "bootstrap_mean_ci": [
+            0.0,
+            0.0
+          ],
+          "bootstrap_note": "conditional on treating the runs as exchangeable"
+        },
+        "D_L": {
+          "by_run": [
+            -15.650478796169631,
+            -8.14365522745411,
+            -38.18436094892048,
+            -7.581576893052303,
+            -11.58967201674808,
+            -35.50007948019689,
+            -18.399007786483534,
+            -17.86662412252712,
+            -14.314226519337016,
+            -12.405828002842929
+          ],
+          "mean": -17.963550979373206,
+          "median": -14.982352657753324,
+          "min": -38.18436094892048,
+          "max": -7.581576893052303,
+          "runs_favor_framework": 0,
+          "runs_favor_baseline": 10,
+          "runs_tied": 0,
+          "bootstrap_mean_ci": [
+            -24.67035740363898,
+            -12.302478564847341
+          ],
+          "bootstrap_note": "conditional on treating the runs as exchangeable"
+        }
+      },
+      "Utilization-Threshold": {
+        "D_U": {
+          "by_run": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "mean": 0.0,
+          "median": 0.0,
+          "min": 0.0,
+          "max": 0.0,
+          "runs_favor_framework": 0,
+          "runs_favor_baseline": 0,
+          "runs_tied": 10,
+          "bootstrap_mean_ci": [
+            0.0,
+            0.0
+          ],
+          "bootstrap_note": "conditional on treating the runs as exchangeable"
+        },
+        "D_L": {
+          "by_run": [
+            -14.190834473324214,
+            -7.384676775738228,
+            -30.725415870073277,
+            -6.839188134270102,
+            -11.096301465457083,
+            -34.844669418170696,
+            -10.225806451612902,
+            -12.818384716421573,
+            -11.782458563535911,
+            -11.903340440653874
+          ],
+          "mean": -15.181107630925785,
+          "median": -11.842899502094893,
+          "min": -34.844669418170696,
+          "max": -6.839188134270102,
+          "runs_favor_framework": 0,
+          "runs_favor_baseline": 10,
+          "runs_tied": 0,
+          "bootstrap_mean_ci": [
+            -21.433747577350097,
+            -10.21293876083819
+          ],
+          "bootstrap_note": "conditional on treating the runs as exchangeable"
+        }
+      }
+    },
+    "descriptive_vs_round_robin": {
+      "utilization_improvement_pct": {
+        "by_run": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          -1.5913413392629347e-14,
+          -1.5946762878819918e-14,
+          0.0,
+          0.0
+        ],
+        "mean_of_defined": -3.1860176271449267e-15,
+        "n_undefined": 0,
+        "reference": 18.0
+      },
+      "latency_reduction_pct": {
+        "by_run": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null
+        ],
+        "mean_of_defined": null,
+        "n_undefined": 10,
+        "reference": 42.0,
+        "undefined_when": "L_RR < 1.0 s"
+      },
+      "energy_proxy_reduction_pct": {
+        "by_run": [
+          0.003452896310043029,
+          0.006852109530682057,
+          0.006402800583837323,
+          0.007244353970549026,
+          1.8561116362712817e-14,
+          0.003452896310046066,
+          0.007907938793473955,
+          0.007890895821924907,
+          0.0034454386506246304,
+          0.0034543278590933803
+        ],
+        "mean_of_defined": 0.0050103657830292934,
+        "n_undefined": 0,
+        "reference": 12.0,
+        "note": "active HN node-hours per 1,000 HN arrivals; not measured energy"
+      },
+      "role": "descriptive reference points, not decision criteria"
+    },
+    "reproducibility": {
+      "Round-Robin": {
+        "utilization_pct": {
+          "by_seed": {
+            "0": 89.49143162535299,
+            "1": 89.43668196462038,
+            "2": 89.1865680802997,
+            "3": 89.45732697647483,
+            "4": 89.53632615699524,
+            "5": 89.47266520424304,
+            "6": 89.30110947651293,
+            "7": 89.11435394876598,
+            "8": 89.30564255221462,
+            "9": 89.54492045067427
+          },
+          "mean": 89.38470264361538,
+          "sd": 0.14957276352046522,
+          "cv_pct": 0.16733597483321602,
+          "cv_below_threshold": true
+        },
+        "latency_s": {
+          "by_seed": {
+            "0": 0.0,
+            "1": 0.0,
+            "2": 0.0,
+            "3": 0.0,
+            "4": 0.0,
+            "5": 0.0,
+            "6": 0.0,
+            "7": 0.0,
+            "8": 0.0,
+            "9": 0.0
+          },
+          "mean": 0.0,
+          "sd": 0.0,
+          "cv_pct": null,
+          "cv_below_threshold": null
+        }
+      },
+      "First-Fit-Decreasing": {
+        "utilization_pct": {
+          "by_seed": {
+            "0": 89.49143162535299,
+            "1": 89.43668196462038,
+            "2": 89.1865680802997,
+            "3": 89.45732697647483,
+            "4": 89.53632615699524,
+            "5": 89.47266520424304,
+            "6": 89.30110947651293,
+            "7": 89.11435394876598,
+            "8": 89.30564255221462,
+            "9": 89.54492045067427
+          },
+          "mean": 89.38470264361538,
+          "sd": 0.14957276352046522,
+          "cv_pct": 0.16733597483321602,
+          "cv_below_threshold": true
+        },
+        "latency_s": {
+          "by_seed": {
+            "0": 0.0,
+            "1": 0.0,
+            "2": 0.0,
+            "3": 0.0,
+            "4": 0.0,
+            "5": 0.0,
+            "6": 0.0,
+            "7": 0.0,
+            "8": 0.0,
+            "9": 0.0
+          },
+          "mean": 0.0,
+          "sd": 0.0,
+          "cv_pct": null,
+          "cv_below_threshold": null
+        }
+      },
+      "Utilization-Threshold": {
+        "utilization_pct": {
+          "by_seed": {
+            "0": 89.49143162535299,
+            "1": 89.43668196462038,
+            "2": 89.1865680802997,
+            "3": 89.45732697647483,
+            "4": 89.53632615699524,
+            "5": 89.47266520424304,
+            "6": 89.30110947651293,
+            "7": 89.11435394876598,
+            "8": 89.30564255221462,
+            "9": 89.54492045067427
+          },
+          "mean": 89.38470264361538,
+          "sd": 0.14957276352046522,
+          "cv_pct": 0.16733597483321602,
+          "cv_below_threshold": true
+        },
+        "latency_s": {
+          "by_seed": {
+            "0": 1.4596443228454172,
+            "1": 0.7589784517158819,
+            "2": 7.4589450788472,
+            "3": 0.7423887587822015,
+            "4": 0.4933705512909979,
+            "5": 0.6554100620261888,
+            "6": 8.173201334870631,
+            "7": 5.048239406105547,
+            "8": 2.531767955801105,
+            "9": 0.5024875621890548
+          },
+          "mean": 2.782443348447422,
+          "sd": 3.001758067621303,
+          "cv_pct": 107.88209108718267,
+          "cv_below_threshold": false
+        }
+      },
+      "Reactive-FGD": {
+        "utilization_pct": {
+          "by_seed": {
+            "0": 89.49143162535299,
+            "1": 89.43668196462038,
+            "2": 89.1865680802997,
+            "3": 89.45732697647483,
+            "4": 89.53632615699524,
+            "5": 89.47266520424304,
+            "6": 89.30110947651292,
+            "7": 89.11435394876597,
+            "8": 89.30564255221462,
+            "9": 89.54492045067427
+          },
+          "mean": 89.38470264361538,
+          "sd": 0.14957276352046897,
+          "cv_pct": 0.16733597483322024,
+          "cv_below_threshold": true
+        },
+        "latency_s": {
+          "by_seed": {
+            "0": 13.890560875512996,
+            "1": 9.584996009577015,
+            "2": 81.5981728031891,
+            "3": 16.849336455893834,
+            "4": 16.07536636427076,
+            "5": 8.534114403859407,
+            "6": 21.178362625193213,
+            "7": 21.75877472878111,
+            "8": 13.523480662983426,
+            "9": 12.181236673773988
+          },
+          "mean": 21.517440160303487,
+          "sd": 21.554742589691756,
+          "cv_pct": 100.17335904787173,
+          "cv_below_threshold": false
+        }
+      },
+      "Forecast-FGD": {
+        "utilization_pct": {
+          "by_seed": {
+            "0": 89.49143162535299,
+            "1": 89.43668196462038,
+            "2": 89.1865680802997,
+            "3": 89.45732697647483,
+            "4": 89.53632615699524,
+            "5": 89.47266520424304,
+            "6": 89.30110947651292,
+            "7": 89.11435394876597,
+            "8": 89.30564255221462,
+            "9": 89.54492045067427
+          },
+          "mean": 89.38470264361538,
+          "sd": 0.14957276352046897,
+          "cv_pct": 0.16733597483322024,
+          "cv_below_threshold": true
+        },
+        "latency_s": {
+          "by_seed": {
+            "0": 15.650478796169631,
+            "1": 8.14365522745411,
+            "2": 38.18436094892048,
+            "3": 7.581576893052303,
+            "4": 11.58967201674808,
+            "5": 35.50007948019689,
+            "6": 18.399007786483534,
+            "7": 17.86662412252712,
+            "8": 14.314226519337016,
+            "9": 12.405828002842929
+          },
+          "mean": 17.963550979373206,
+          "sd": 10.598785220183146,
+          "cv_pct": 59.00161517259749,
+          "cv_below_threshold": false
+        }
+      }
+    },
+    "scheduler_means": {
+      "Round-Robin": {
+        "utilization_pct": 89.38470264361538,
+        "latency_s": 0.0,
+        "energy_proxy": 93075.04275611459
+      },
+      "First-Fit-Decreasing": {
+        "utilization_pct": 89.38470264361538,
+        "latency_s": 0.0,
+        "energy_proxy": 84554.52661168092
+      },
+      "Utilization-Threshold": {
+        "utilization_pct": 89.38470264361538,
+        "latency_s": 2.782443348447422,
+        "energy_proxy": 93075.04275611459
+      },
+      "Reactive-FGD": {
+        "utilization_pct": 89.38470264361538,
+        "latency_s": 21.517440160303487,
+        "energy_proxy": 93070.527161804
+      },
+      "Forecast-FGD": {
+        "utilization_pct": 89.38470264361538,
+        "latency_s": 17.963550979373206,
+        "energy_proxy": 93070.08266739253
+      }
+    },
+    "sensitivity": {
+      "sizing_0.80": {
+        "C3_U": {
+          "met": false,
+          "contradicted": false
+        },
+        "C3_L": {
+          "met": false,
+          "contradicted": false
+        },
+        "scheduler_means": {
+          "Round-Robin": {
+            "utilization_pct": 79.44151781636467,
+            "latency_s": 0.0,
+            "energy_proxy": 104720.51960720465
+          },
+          "First-Fit-Decreasing": {
+            "utilization_pct": 79.44151781636467,
+            "latency_s": 0.0,
+            "energy_proxy": 84554.52661168092
+          },
+          "Utilization-Threshold": {
+            "utilization_pct": 79.44151781636467,
+            "latency_s": 0.0,
+            "energy_proxy": 104715.24002924937
+          },
+          "Reactive-FGD": {
+            "utilization_pct": 79.44151781636467,
+            "latency_s": 0.0,
+            "energy_proxy": 95774.40416637396
+          },
+          "Forecast-FGD": {
+            "utilization_pct": 79.44151781636467,
+            "latency_s": 0.0,
+            "energy_proxy": 95774.40416637396
+          }
+        },
+        "descriptive_vs_round_robin": {
+          "utilization_improvement_pct": {
+            "by_run": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "mean_of_defined": 0.0,
+            "n_undefined": 0,
+            "reference": 18.0
+          },
+          "latency_reduction_pct": {
+            "by_run": [
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null
+            ],
+            "mean_of_defined": null,
+            "n_undefined": 10,
+            "reference": 42.0,
+            "undefined_when": "L_RR < 1.0 s"
+          },
+          "energy_proxy_reduction_pct": {
+            "by_run": [
+              8.63253954875041,
+              8.642980475290091,
+              8.425135949441497,
+              8.627983171500158,
+              8.398810632226652,
+              8.642205208318874,
+              8.440661527993578,
+              8.249565723460375,
+              8.80419159616603,
+              8.640011832533547
+            ],
+            "mean_of_defined": 8.550408566568123,
+            "n_undefined": 0,
+            "reference": 12.0,
+            "note": "active HN node-hours per 1,000 HN arrivals; not measured energy"
+          },
+          "role": "descriptive reference points, not decision criteria"
+        }
+      },
+      "sizing_0.95": {
+        "C3_U": {
+          "met": false,
+          "contradicted": false
+        },
+        "C3_L": {
+          "met": false,
+          "contradicted": true
+        },
+        "scheduler_means": {
+          "Round-Robin": {
+            "utilization_pct": 94.31865501055701,
+            "latency_s": 57.321508777082705,
+            "energy_proxy": 88203.12052578418
+          },
+          "First-Fit-Decreasing": {
+            "utilization_pct": 94.318655010557,
+            "latency_s": 43885.95416406627,
+            "energy_proxy": 84554.52661168094
+          },
+          "Utilization-Threshold": {
+            "utilization_pct": 94.31865501055701,
+            "latency_s": 1161.396517898331,
+            "energy_proxy": 88203.12052578418
+          },
+          "Reactive-FGD": {
+            "utilization_pct": 94.31865501055701,
+            "latency_s": 648.5643786991628,
+            "energy_proxy": 88199.57115942714
+          },
+          "Forecast-FGD": {
+            "utilization_pct": 94.31865501055701,
+            "latency_s": 617.1507656278651,
+            "energy_proxy": 88199.60695665028
+          }
+        },
+        "descriptive_vs_round_robin": {
+          "utilization_improvement_pct": {
+            "by_run": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "mean_of_defined": 0.0,
+            "n_undefined": 0,
+            "reference": 18.0
+          },
+          "latency_reduction_pct": {
+            "by_run": [
+              -13145.502680283724,
+              -254.07503250792809,
+              -237.95587703144517,
+              null,
+              -3411.4832647687217,
+              -1633.0778598920258,
+              -167.38341292153876,
+              -650.949123817887,
+              -934.4585081513694,
+              -1358.5719127041439
+            ],
+            "mean_of_defined": -2421.495296897643,
+            "n_undefined": 1,
+            "reference": 42.0,
+            "undefined_when": "L_RR < 1.0 s"
+          },
+          "energy_proxy_reduction_pct": {
+            "by_run": [
+              0.001257821748671025,
+              0.004843293227990553,
+              0.007212610430147522,
+              0.007502385784377028,
+              0.0,
+              0.0012578217487110909,
+              0.003849989755460268,
+              0.007212610430158216,
+              0.0036353063118633303,
+              0.0
+            ],
+            "mean_of_defined": 0.0036771839437379035,
+            "n_undefined": 0,
+            "reference": 12.0,
+            "note": "active HN node-hours per 1,000 HN arrivals; not measured energy"
+          },
+          "role": "descriptive reference points, not decision criteria"
+        }
+      },
+      "exclude_time_zero_imputed": {
+        "C3_U": {
+          "met": false,
+          "contradicted": false
+        },
+        "C3_L": {
+          "met": false,
+          "contradicted": true
+        },
+        "scheduler_means": {
+          "Round-Robin": {
+            "utilization_pct": 87.98580362574997,
+            "latency_s": 0.0,
+            "energy_proxy": 28346.477435070592
+          },
+          "First-Fit-Decreasing": {
+            "utilization_pct": 87.98580362574997,
+            "latency_s": 0.0,
+            "energy_proxy": 25232.987190918393
+          },
+          "Utilization-Threshold": {
+            "utilization_pct": 87.98580362574997,
+            "latency_s": 15.25771989443931,
+            "energy_proxy": 28346.477435070592
+          },
+          "Reactive-FGD": {
+            "utilization_pct": 87.98580362574997,
+            "latency_s": 30.566492671293155,
+            "energy_proxy": 28274.26336561411
+          },
+          "Forecast-FGD": {
+            "utilization_pct": 87.98580362574997,
+            "latency_s": 27.304019379929127,
+            "energy_proxy": 28261.975516326784
+          }
+        },
+        "descriptive_vs_round_robin": {
+          "utilization_improvement_pct": {
+            "by_run": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "mean_of_defined": 0.0,
+            "n_undefined": 0,
+            "reference": 18.0
+          },
+          "latency_reduction_pct": {
+            "by_run": [
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null,
+              null
+            ],
+            "mean_of_defined": null,
+            "n_undefined": 10,
+            "reference": 42.0,
+            "undefined_when": "L_RR < 1.0 s"
+          },
+          "energy_proxy_reduction_pct": {
+            "by_run": [
+              0.03001235885741748,
+              0.12388129010469141,
+              0.3738398801356726,
+              0.08494672373143052,
+              1.009510864695434,
+              0.056074408635247035,
+              0.12630006011631234,
+              0.36340781356832763,
+              0.022496995295287234,
+              0.9533015077948743
+            ],
+            "mean_of_defined": 0.31437719029346944,
+            "n_undefined": 0,
+            "reference": 12.0,
+            "note": "active HN node-hours per 1,000 HN arrivals; not measured energy"
+          },
+          "role": "descriptive reference points, not decision criteria"
+        }
+      }
+    },
+    "note": "Runs use overlapping windows of one trace and are replicates; no p-values are computed."
+  },
+  "rq2_sensitivity_exclude_imputed": {
+    "wape_primary": {
+      "persistence": {
+        "wape": [
+          40.02727784860794,
+          56.181419166057054,
+          67.52008634128792,
+          41.73967800781901,
+          37.48999400025603
+        ],
+        "mape": [
+          95.228184991274,
+          null,
+          424.237445847449,
+          109.51137531985901,
+          45.5062959719228
+        ],
+        "mae": [
+          22.61780104712042,
+          0.16083769633507852,
+          9.433298429319372,
+          118.54785340314136,
+          101.8096335078534
+        ],
+        "rmse": [
+          41.533979024559706,
+          0.40104575341858256,
+          20.359676809580645,
+          211.96521175599642,
+          185.4145122725202
+        ]
+      },
+      "LSTM": {
+        "wape": [
+          35.99446741725741,
+          58.186004349492734,
+          62.98531004286988,
+          37.18793754799737,
+          32.61471705076696
+        ],
+        "mape": [
+          82.5832056129192,
+          null,
+          303.4662780401588,
+          92.82022383691367,
+          37.69155155470846
+        ],
+        "mae": [
+          20.339022451632935,
+          0.1665764773733122,
+          8.799740321633372,
+          105.62012883710612,
+          88.57009659372699
+        ],
+        "rmse": [
+          34.5784849175926,
+          0.38254031730200133,
+          17.085965237703633,
+          175.84897047166206,
+          152.02305473160118
+        ]
+      },
+      "iTransformer": {
+        "wape": [
+          36.754960283852654,
+          59.64428857086182,
+          71.22954364353723,
+          37.91125489656086,
+          33.75327983759598
+        ],
+        "mape": [
+          81.71340823940362,
+          null,
+          304.50365379053113,
+          93.51519636348148,
+          37.510558787831634
+        ],
+        "mae": [
+          20.768746311932958,
+          0.1707512931442264,
+          9.951550399052682,
+          107.6744743206863,
+          91.66203253940762
+        ],
+        "rmse": [
+          34.69062080785618,
+          0.38033619939842933,
+          17.71589227774007,
+          175.3140191517879,
+          155.47123739371847
+        ]
+      }
+    },
+    "wape_excluding_imputed": {
+      "persistence": {
+        "wape": [
+          40.02727784860794,
+          56.181419166057054,
+          67.52008634128792,
+          41.73967800781901,
+          37.48999400025603
+        ],
+        "mape": [
+          95.228184991274,
+          null,
+          424.237445847449,
+          109.51137531985901,
+          45.5062959719228
+        ],
+        "mae": [
+          22.61780104712042,
+          0.16083769633507852,
+          9.433298429319372,
+          118.54785340314136,
+          101.8096335078534
+        ],
+        "rmse": [
+          41.533979024559706,
+          0.40104575341858256,
+          20.359676809580645,
+          211.96521175599642,
+          185.4145122725202
+        ]
+      },
+      "LSTM": {
+        "wape": [
+          36.05090158081897,
+          58.15799891969586,
+          64.53759900334255,
+          37.1341045011823,
+          32.901424331348615
+        ],
+        "mape": [
+          87.46941966603771,
+          null,
+          304.83693092590124,
+          99.06783696396013,
+          37.49852280397089
+        ],
+        "mae": [
+          20.37091112236702,
+          0.16649630266643822,
+          9.016612156462802,
+          105.46723373952337,
+          89.34869269485873
+        ],
+        "rmse": [
+          34.44490125422143,
+          0.37849422598732585,
+          17.102245490712786,
+          174.69108063187772,
+          152.35830068616377
+        ]
+      },
+      "iTransformer": {
+        "wape": [
+          36.99222067753459,
+          60.89554049432143,
+          73.2951629134425,
+          37.96928438055717,
+          34.05936515380121
+        ],
+        "mape": [
+          92.23668501428597,
+          null,
+          298.0631296702617,
+          104.01791716208702,
+          39.636495205904716
+        ],
+        "mae": [
+          20.90281259545481,
+          0.17433341121620397,
+          10.240140122055656,
+          107.83928802050845,
+          92.493252567471
+        ],
+        "rmse": [
+          33.88594795962414,
+          0.37895149777266374,
+          17.73115467587182,
+          172.86735804261215,
+          153.81886697211945
+        ]
+      }
+    },
+    "h2a1_supported": false,
+    "h2a2": {
+      "estimate": -8.75756391009995,
+      "ci_low": -10.512048115696189,
+      "ci_high": -7.237656880055352,
+      "supported": false
+    }
+  }
+}

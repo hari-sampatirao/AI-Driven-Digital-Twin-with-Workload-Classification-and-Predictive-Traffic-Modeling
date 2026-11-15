@@ -1,0 +1,301 @@
+{
+  "tier1": {
+    "classes": [
+      "ai",
+      "ai-long",
+      "batch",
+      "online"
+    ],
+    "class_distribution_train": {
+      "batch": 13061,
+      "ai-long": 4285,
+      "ai": 1733,
+      "online": 17
+    },
+    "class_distribution_test": {
+      "batch": 3406,
+      "ai": 1006,
+      "ai-long": 362,
+      "online": 1
+    },
+    "majority_baseline_accuracy": 0.7132984293193717,
+    "random_forest_macro_f1": 0.657845080763583,
+    "xgboost_macro_f1": 0.6621451465201464,
+    "xgboost_per_class_f1": {
+      "ai": 0.6009615384615384,
+      "ai-long": 0.38095238095238093,
+      "batch": 1.0,
+      "online": 0.6666666666666666
+    },
+    "best_model": "XGBoost",
+    "best_model_per_class_f1": {
+      "ai": 0.6009615384615384,
+      "ai-long": 0.38095238095238093,
+      "batch": 1.0,
+      "online": 0.6666666666666666
+    },
+    "feature_importance": {
+      "gpu_request": 0.5917828679084778,
+      "cpu_request": 0.2113463282585144,
+      "rdma_request": 0.11746890097856522,
+      "memory_request": 0.0664282962679863,
+      "disk_request": 0.012973636388778687
+    },
+    "confusion_matrix": [
+      [
+        500,
+        505,
+        0,
+        1
+      ],
+      [
+        158,
+        204,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        3406,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        1
+      ]
+    ]
+  },
+  "tier2": {
+    "n_ai_subset_rows": 7386,
+    "silhouette_by_k": {
+      "2": 0.5786174715343387,
+      "3": 0.582421218393481,
+      "4": 0.6183048519070445,
+      "5": 0.4537969017672228,
+      "6": 0.5076117792288439,
+      "7": 0.5321345551164345,
+      "8": 0.5919298484957898,
+      "9": 0.6270740634575989,
+      "10": 0.6299307611344384,
+      "11": 0.6696225413636467,
+      "12": 0.6750579810722623,
+      "13": 0.6806607103619352,
+      "14": 0.6827394246750038
+    },
+    "best_k_by_silhouette": 14,
+    "k_used": 14,
+    "silhouette_at_k_used": 0.6827394246750038,
+    "cluster_to_label": {
+      "0": "Training",
+      "1": "Preprocessing",
+      "2": "Inference",
+      "3": "Inference",
+      "4": "Inference",
+      "5": "Tuning",
+      "6": "Inference",
+      "7": "Preprocessing",
+      "8": "Tuning",
+      "9": "Preprocessing",
+      "10": "Preprocessing",
+      "11": "Training",
+      "12": "Tuning",
+      "13": "Training"
+    },
+    "archetype_assignment_distance": {
+      "0": 1.5007295784650063,
+      "1": 3.794780440041495,
+      "2": 0.7863338781806413,
+      "3": 6.556681889474569,
+      "4": 8.765100739356345,
+      "5": 0.47674770574329345,
+      "6": 3.862891114309611,
+      "7": 3.2182304942107343,
+      "8": 2.5915877918593897,
+      "9": 4.078110069280261,
+      "10": 15.886993110519299,
+      "11": 1.8019856648109904,
+      "12": 2.9200533043985755,
+      "13": 6.596209421353791
+    },
+    "archetype_assignment_margin": {
+      "0": 0.09125858025443322,
+      "1": 0.3617246255987252,
+      "2": 0.4773159398846737,
+      "3": 0.024478218251385197,
+      "4": 0.017518217397806464,
+      "5": 2.523496990937031,
+      "6": 0.07191228313194116,
+      "7": 0.6305247142850763,
+      "8": 0.14114639261982534,
+      "9": 0.14347832670408048,
+      "10": 0.004800038977290662,
+      "11": 0.06213546901254105,
+      "12": 0.009627019595533196,
+      "13": 0.023523850102707147
+    },
+    "ambiguous_clusters": [
+      0,
+      3,
+      4,
+      6,
+      10,
+      11,
+      12,
+      13
+    ],
+    "centroid_profile": {
+      "Inference": {
+        "cpu_request": 7.72,
+        "gpu_request": 1.0,
+        "memory_request": 32.37,
+        "disk_request": 195.49,
+        "rdma_request": 29.85,
+        "run_time_hours": 177.01,
+        "cpu_memory_ratio": 0.28,
+        "gpu_cpu_ratio": 0.15,
+        "memory_disk_ratio": 0.18
+      },
+      "Preprocessing": {
+        "cpu_request": 12.79,
+        "gpu_request": 1.0,
+        "memory_request": 112.9,
+        "disk_request": 539.19,
+        "rdma_request": 24.67,
+        "run_time_hours": 345.5,
+        "cpu_memory_ratio": 0.12,
+        "gpu_cpu_ratio": 0.08,
+        "memory_disk_ratio": 0.35
+      },
+      "Training": {
+        "cpu_request": 8.0,
+        "gpu_request": 1.0,
+        "memory_request": 40.14,
+        "disk_request": 114.24,
+        "rdma_request": 25.0,
+        "run_time_hours": 690.66,
+        "cpu_memory_ratio": 0.2,
+        "gpu_cpu_ratio": 0.12,
+        "memory_disk_ratio": 0.39
+      },
+      "Tuning": {
+        "cpu_request": 8.0,
+        "gpu_request": 1.0,
+        "memory_request": 39.39,
+        "disk_request": 91.64,
+        "rdma_request": 30.14,
+        "run_time_hours": 87.58,
+        "cpu_memory_ratio": 0.2,
+        "gpu_cpu_ratio": 0.12,
+        "memory_disk_ratio": 0.44
+      }
+    },
+    "class_distribution": {
+      "Tuning": 2451,
+      "Training": 2212,
+      "Inference": 1824,
+      "Preprocessing": 899
+    },
+    "xgboost_macro_f1_on_pseudo_labels": 0.9990521166094636,
+    "quality_assessment": "k=14 on the ai/ai-long subset (7386 rows) gives silhouette=0.683 (best achievable across k=2..14 is k=14 at 0.683). Clusters [0, 3, 4, 6, 10, 11, 12, 13] are within 10% distance of their second-nearest archetype - borderline assignments, worth inspecting the centroid_profile table directly."
+  },
+  "tier3": {
+    "n_ai_subset_rows": 7386,
+    "n_non_ai_rows": 16485,
+    "silhouette_by_k_scaled": {
+      "2": 0.7863144928451092,
+      "3": 0.7373861128667117,
+      "4": 0.7441597410828878,
+      "5": 0.7605907976309915,
+      "6": 0.7907626660156373,
+      "7": 0.7988131540679086,
+      "8": 0.8336316365295094
+    },
+    "silhouette_by_k_unscaled_orig_features": {
+      "2": 0.8906837031033928,
+      "3": 0.8141940973452545,
+      "4": 0.8673785096807588,
+      "5": 0.8733073663025581,
+      "6": 0.8768021111632365,
+      "7": 0.8581861394447781,
+      "8": 0.859274015823826
+    },
+    "best_k_by_silhouette_scaled": 8,
+    "k_used": 4,
+    "silhouette_at_k_used_scaled": 0.7441597410828878,
+    "silhouette_at_k_used_unscaled_orig_features": 0.8673785096807588,
+    "cluster_to_label": {
+      "0": "Deep Learning",
+      "1": "Agentic",
+      "2": "Traditional ML",
+      "3": "Agentic"
+    },
+    "archetype_assignment_distance": {
+      "0": 1.34170768065727,
+      "1": 5.757716323293067,
+      "2": 2.425981637516151,
+      "3": 3.1757873907042153
+    },
+    "archetype_assignment_margin": {
+      "0": 0.5303164080826942,
+      "1": 0.03407636015492297,
+      "2": 0.16761195707255627,
+      "3": 0.188217819422367
+    },
+    "centroid_profile": {
+      "0": {
+        "cpu_request": 8.02,
+        "gpu_request": 1.0,
+        "memory_request": 39.53,
+        "disk_request": 119.45,
+        "cpu_gpu_ratio": 8.02,
+        "comm_intensity": 3.01,
+        "memory_cpu_ratio": 4.93,
+        "rdma_ratio": 0.69,
+        "disk_ratio": 3.02
+      },
+      "1": {
+        "cpu_request": 5.78,
+        "gpu_request": 1.0,
+        "memory_request": 16.0,
+        "disk_request": 254.84,
+        "cpu_gpu_ratio": 5.78,
+        "comm_intensity": 8.51,
+        "memory_cpu_ratio": 4.22,
+        "rdma_ratio": 3.56,
+        "disk_ratio": 15.93
+      },
+      "2": {
+        "cpu_request": 12.73,
+        "gpu_request": 1.0,
+        "memory_request": 113.68,
+        "disk_request": 533.7,
+        "cpu_gpu_ratio": 12.73,
+        "comm_intensity": 1.82,
+        "memory_cpu_ratio": 9.37,
+        "rdma_ratio": 0.23,
+        "disk_ratio": 4.52
+      },
+      "3": {
+        "cpu_request": 8.0,
+        "gpu_request": 1.0,
+        "memory_request": 16.23,
+        "disk_request": 186.95,
+        "cpu_gpu_ratio": 8.0,
+        "comm_intensity": 2.78,
+        "memory_cpu_ratio": 2.03,
+        "rdma_ratio": 1.55,
+        "disk_ratio": 11.53
+      }
+    },
+    "class_distribution": {
+      "Deep Learning": 5886,
+      "Traditional ML": 912,
+      "Agentic": 588,
+      "Non AI": 16485
+    },
+    "label_validity_warning": "'Non AI' is now assigned deterministically from Tier 1 (correct, not clustered). The remaining 4 AI-paradigm labels (Generative/Agentic/Deep Learning/Traditional ML) are still speculative: even restricted to the gpu_request>0 subset, the Alibaba trace has no field that distinguishes these paradigms (no token counts, tool-call telemetry, or model-architecture signal) - they differentiate only on communication pattern (comm_intensity/rdma_ratio) and disk footprint. Treat them as a discussion annotation, not a validated finding; the honest deliverable is the clusters and their centroid_profile."
+  }
+}

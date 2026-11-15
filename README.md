@@ -99,7 +99,7 @@ pip install -r requirements.txt
 
 ## Dataset
 
-Place the trace at `data/raw/disaggregated_DLRM_trace.csv`
+The trace is included at `data/raw/disaggregated_DLRM_trace.csv`
 (source: https://github.com/alibaba/clusterdata/tree/master/cluster-trace-gpu-v2025).
 
 ## Running

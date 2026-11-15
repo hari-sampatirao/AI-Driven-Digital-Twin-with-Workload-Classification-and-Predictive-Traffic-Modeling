@@ -1,0 +1,165 @@
+{
+  "rq1": {
+    "accuracy": 0.9997905759162303,
+    "macro_f1": 0.9997438170719767,
+    "roc_auc": 1.0,
+    "majority_baseline_accuracy": 0.7135078534031414,
+    "silhouette_score": 0.5006415425121336,
+    "cluster_role_agreement": 0.9998428990364474,
+    "confusion_matrix": [
+      [
+        3407,
+        0
+      ],
+      [
+        1,
+        1367
+      ]
+    ],
+    "shap_ranking": [
+      {
+        "feature": "cpu_request",
+        "mean_abs_shap": 7.320797443389893
+      },
+      {
+        "feature": "gpu_request",
+        "mean_abs_shap": 1.8443584442138672
+      },
+      {
+        "feature": "gpu_cpu_ratio",
+        "mean_abs_shap": 0.1676517128944397
+      },
+      {
+        "feature": "rdma_request",
+        "mean_abs_shap": 0.0
+      },
+      {
+        "feature": "memory_request",
+        "mean_abs_shap": 0.0
+      },
+      {
+        "feature": "disk_request",
+        "mean_abs_shap": 0.0
+      },
+      {
+        "feature": "cpu_memory_ratio",
+        "mean_abs_shap": 0.0
+      },
+      {
+        "feature": "memory_disk_ratio",
+        "mean_abs_shap": 0.0
+      },
+      {
+        "feature": "run_time_minutes",
+        "mean_abs_shap": 0.0
+      }
+    ],
+    "top3_shap_features": [
+      "cpu_request",
+      "gpu_request",
+      "gpu_cpu_ratio"
+    ],
+    "h0_rejected": true,
+    "h1_f1_met": true,
+    "h1_shap_met": true
+  },
+  "rq2": {
+    "lstm_mape_mean": [
+      131.37602300598152,
+      51.31163759892316,
+      912.0801454047644,
+      147.22620806348965,
+      70.59073437082688
+    ],
+    "lstm_mape_std": [
+      1.004217396753627,
+      0.6168393058767573,
+      39.023486580783334,
+      2.267835348312272,
+      1.3023689614892315
+    ],
+    "itransformer_mape_mean": [
+      153.15985717296158,
+      59.74541917558158,
+      1398.8929556888454,
+      176.71277089676488,
+      83.14970052626384
+    ],
+    "itransformer_mape_std": [
+      18.798448610742607,
+      2.900585543653028,
+      165.81128850136008,
+      13.837776289841376,
+      17.477685426861836
+    ],
+    "lstm_all_under_threshold": false,
+    "itransformer_all_under_threshold": false,
+    "wilcoxon_rdma_stat": 64566666.5,
+    "wilcoxon_rdma_p": 0.0,
+    "wilcoxon_rdma_significant": true,
+    "wilcoxon_rdma_favors": "LSTM",
+    "h2_rdma_supported": false,
+    "n_seeds": 5
+  },
+  "rq3": {
+    "scheduler_metrics": [
+      {
+        "Scheduler": "Round-Robin",
+        "Avg Latency": 154.03097919750996,
+        "Avg Utilization": 55.053061224489795
+      },
+      {
+        "Scheduler": "First-Fit-Dec",
+        "Avg Latency": 215.10045211648585,
+        "Avg Utilization": 99.17647058823532
+      },
+      {
+        "Scheduler": "Util-Threshold",
+        "Avg Latency": 133.76527860086964,
+        "Avg Utilization": 62.30023094688222
+      },
+      {
+        "Scheduler": "Digital-Twin-FGD",
+        "Avg Latency": 66.17567471144267,
+        "Avg Utilization": 88.8830313014827
+      }
+    ],
+    "n_nodes": 980,
+    "node_cap": 500.0,
+    "latency_reduction_pct": 57.03742516199465,
+    "utilization_gain_pct": 61.44975288303131,
+    "energy_reduction_pct": 38.06122448979592,
+    "wilcoxon_results": [
+      {
+        "baseline": "Round-Robin",
+        "W": 0.0,
+        "p": 0.001953125,
+        "cohens_d": 935.6456600421849,
+        "favors": "Digital-Twin-FGD",
+        "significant": true
+      },
+      {
+        "baseline": "First-Fit-Dec",
+        "W": 0.0,
+        "p": 0.001953125,
+        "cohens_d": 1202.085433119039,
+        "favors": "Digital-Twin-FGD",
+        "significant": true
+      },
+      {
+        "baseline": "Util-Threshold",
+        "W": 0.0,
+        "p": 0.001953125,
+        "cohens_d": 664.7691017896262,
+        "favors": "Digital-Twin-FGD",
+        "significant": true
+      }
+    ],
+    "all_wilcoxon_significant": true,
+    "latency_target_met": true,
+    "utilization_target_met": true,
+    "energy_target_met": true,
+    "h3_fully_met": true,
+    "n_seeds": 10
+  }
+}

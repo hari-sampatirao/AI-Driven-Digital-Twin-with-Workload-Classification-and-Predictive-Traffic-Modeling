@@ -1,0 +1,13 @@
+{
+  "n": 4775,
+  "hn_share": 0.286282722513089,
+  "flip_rate": 0.08469362927383334,
+  "mean_half_width": {
+    "block_13": 0.01790112479642618,
+    "block_104": 0.029145389331942627,
+    "application_cluster": 0.04016161691503596,
+    "instance_level": 0.011137014756005552
+  },
+  "majority_macro_f1": 0.416473176096786,
+  "expected_gap_vs_majority": 0.483526823903214
+}

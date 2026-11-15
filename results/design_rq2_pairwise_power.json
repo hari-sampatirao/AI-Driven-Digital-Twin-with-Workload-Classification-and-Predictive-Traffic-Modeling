@@ -1,0 +1,36 @@
+{
+  "rho_0.025": {
+    "pi": [
+      0.07089077746301542
+    ],
+    "wape_persistence": [
+      67.52008634128792
+    ],
+    "wape_oracle": [
+      43.70877803093896
+    ],
+    "independent/block_13": {
+      "power": 0.88
+    },
+    "independent/block_104": {
+      "power": 0.87
+    }
+  },
+  "rho_0.05": {
+    "pi": [
+      0.14178155492603084
+    ],
+    "wape_persistence": [
+      67.52008634128792
+    ],
+    "wape_oracle": [
+      43.70877803093896
+    ],
+    "independent/block_13": {
+      "power": 0.9733333333333334
+    },
+    "independent/block_104": {
+      "power": 0.9366666666666666
+    }
+  }
+}

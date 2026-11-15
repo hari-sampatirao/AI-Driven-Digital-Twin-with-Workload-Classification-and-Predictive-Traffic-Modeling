@@ -1,0 +1,79 @@
+{
+  "logged_at": "2026-11-15T15:36:47.978746+00:00",
+  "frozen_layer12_checksums": {
+    "file": "frozen_layer12.npz",
+    "sha256": "74241fee7fac0b6bea63f6d82e00337d6f9b050e5341a93e9a36c680febf5c27"
+  },
+  "pools": {
+    "HN": {
+      "node_capacity": [
+        96.0,
+        8.0,
+        400.0,
+        960.0,
+        5440.0
+      ],
+      "n_nodes": 460
+    },
+    "CN": {
+      "node_capacity": [
+        768.0,
+        0.0,
+        800.0,
+        3840.0,
+        5440.0
+      ],
+      "n_nodes": 557
+    }
+  },
+  "tolerances": {
+    "T1": 1.05,
+    "T2": 1.1,
+    "offset": 0.01,
+    "transient_fraction": 0.25,
+    "min_placements": 20
+  },
+  "cycles": [
+    {
+      "segment": 1,
+      "positions": [
+        1,
+        400
+      ],
+      "start_day": 23.0,
+      "n_initial_state": 8255,
+      "n_post_transient_placements": {
+        "candidate": 77,
+        "reference": 77
+      },
+      "F1_over_allocations": {
+        "candidate": 0,
+        "reference": 0
+      },
+      "F2_never_started": {
+        "candidate": 0,
+        "reference": 0
+      },
+      "T1": {
+        "candidate_mean": 0.06036788516790119,
+        "reference_mean": 0.05982683816609649,
+        "ratio": 1.0077484104395178,
+        "tolerance": 1.05,
+        "pass": true
+      },
+      "T2": {
+        "candidate_p95": 0.09045876385336746,
+        "reference_p95": 0.09019396472719524,
+        "ratio": 1.0026428650357655,
+        "tolerance": 1.1,
+        "pass": true
+      },
+      "defined": true,
+      "passed": true,
+      "oracle_diagnostic_mean": 0.059665778238172755,
+      "revision_applied": null
+    }
+  ],
+  "validated": true,
+  "outcome": "validated"
+}
