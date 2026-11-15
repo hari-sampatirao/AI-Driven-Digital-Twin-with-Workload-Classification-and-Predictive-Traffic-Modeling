@@ -76,6 +76,9 @@ scripts/
   rq2_power.py           Appendix A.2, H2a-2 pairwise power
   ch3_rq2_joint_power.py Appendix A.2, H2a-1 joint power
   run_tier_classification.py
+notebooks/
+  01_chapter3_results.ipynb      RQ1-RQ3, pilot, sensitivity and A.1/A.2 results, read from results/
+  02_tier_classification.ipynb   runs the 3-tier framework end to end
 tests/                   unit + smoke tests on synthetic data
 ```
 
@@ -113,7 +116,8 @@ python scripts/rq2_power.py                 # Appendix A.2 (H2a-2)
 as a stand-in forecast), `--skip-sensitivity`.
 
 Outputs: `results/summary.json`, `results/summary.txt`, `results/pilot_log.json`,
-`results/frozen_layer12.npz`, figures in `figures/`. The previous (pre-final-Chapter-3)
+`results/frozen_layer12.npz`, figures in `figures/`. `notebooks/01_chapter3_results.ipynb`
+presents these outputs without retraining, so run the pipeline first. The previous (pre-final-Chapter-3)
 methodology's `summary.json` is kept in `results/archive_pre_final_ch3/`.
 
 ## Interpretation notes surfaced by the implementation
@@ -133,14 +137,16 @@ methodology's `summary.json` is kept in `results/archive_pre_final_ch3/`.
   reduction percentage undefined in the chapter's own terms. The 80% / 95% sizing sensitivity
   runs show how this changes with load.
 
-## Alternate framework: 3-tier classification (project_final.ipynb)
+## Alternate framework: 3-tier classification
 
 `scripts/run_tier_classification.py` re-implements the older 3-tier framework in
-`reports/final_project_report.pdf` via `src/digital_twin/tier_classification.py`. It is
-separate from the Chapter 3 protocol and keeps its original `scheduled_time` ordering.
+`reports/final_project_report.pdf` (originally `project_final.ipynb`, removed from the working
+tree but kept in git history at commit 710c578) via `src/digital_twin/tier_classification.py`.
+It is separate from the Chapter 3 protocol and keeps its original `scheduled_time` ordering.
+`notebooks/02_tier_classification.ipynb` runs it.
 
 Two bugs in the original notebook are fixed: Tier 3's silhouette = 0.9999 was a scaling
-artifact (properly standardized: 0.53 at k = 5), and the hand-written cluster-to-label
+artifact (properly standardized: 0.74 at k = 4; unscaled 0.87), and the hand-written cluster-to-label
 dictionaries are replaced with a reproducible nearest-archetype assignment that reports
 its margin. Tier 2's silhouette curve has no elbow, and Tier 3's AI-paradigm labels have
 no supporting feature in this dataset; `--tier3-neutral-labels` uses neutral names.
