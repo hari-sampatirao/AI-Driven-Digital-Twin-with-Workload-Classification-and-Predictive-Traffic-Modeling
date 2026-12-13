@@ -174,6 +174,7 @@ class SimResult:
     over_allocations: int
     never_started: int
     n_nodes: dict
+    placement_audit: list
 
 
 def simulate(
@@ -202,6 +203,9 @@ def simulate(
     start_time, placed_on = {}, {}
     over_alloc = 0
     frag_series = []
+    placement_audit = []
+    queued_at = {}
+    job_meta = {}
 
     arr = arrivals.reset_index(drop=True)
     arr_roles = arr["role"].to_numpy()
@@ -228,15 +232,40 @@ def simulate(
     def place(job_id, role, req, now, release_at, is_eval, allow_lookahead):
         nonlocal seq, over_alloc
         pool = pools[role]
-        node = choose_node(pool, policy, req, lookahead_for(role, now) if allow_lookahead else None)
+        lookahead = lookahead_for(role, now) if allow_lookahead else None
+        before_free = pool.free.copy()
+        frag_before = pool.frag_share()
+        node = choose_node(pool, policy, req, lookahead)
         if node is None:
             return False
+        available_before = before_free[node].copy()
+        util_before = np.divide(pool.cap - available_before, pool.cap, out=np.zeros_like(pool.cap), where=pool.cap > 0)
         pool.free[node] -= req
         pool.n_jobs[node] += 1
         if (pool.free[node] < -TOL).any():
             over_alloc += 1
         placed_on[job_id] = (role, node, req)
         start_time[job_id] = now
+        available_after = pool.free[node].copy()
+        util_after = np.divide(pool.cap - available_after, pool.cap, out=np.zeros_like(pool.cap), where=pool.cap > 0)
+        meta = job_meta.get(job_id, {})
+        placement_audit.append({
+            "policy": policy, "job_id": str(meta.get("job_id", job_id)),
+            "role": role, "arrival_time": meta.get("arrival_time"),
+            "placement_time": float(now), "queued": job_id in queued_at,
+            "queue_time": queued_at.get(job_id),
+            "waiting_time_s": float(now - queued_at[job_id]) if job_id in queued_at else 0.0,
+            "is_initial_state": not is_eval,
+            **{f"requested_{c}": float(v) for c, v in zip(req_cols, req)},
+            "selected_server": f"{role}-{node}",
+            **{f"available_before_{c}": float(v) for c, v in zip(req_cols, available_before)},
+            **{f"available_after_{c}": float(v) for c, v in zip(req_cols, available_after)},
+            **{f"utilization_before_{c}": float(v) for c, v in zip(req_cols, util_before)},
+            **{f"utilization_after_{c}": float(v) for c, v in zip(req_cols, util_after)},
+            "fragmentation_before": float(frag_before),
+            "fragmentation_after": float(pool.frag_share()),
+            "forecast_vector": lookahead.tolist() if lookahead is not None else None,
+        })
         heapq.heappush(events, (release_at(now), 0, seq, job_id)); seq += 1
         if record_frag and role == "HN":
             frag_series.append((is_eval, pools["HN"].frag_share()))
@@ -260,9 +289,11 @@ def simulate(
     for sn, role, req, dele in zip(init["instance_sn"], init["role"], init[req_cols].to_numpy(dtype=float),
                                    init["deletion_time"].to_numpy(dtype=float)):
         key = ("init", sn)
+        job_meta[key] = {"job_id": str(sn), "arrival_time": float(t_start)}
         pools[role].recent.append(req)
         remaining = max(dele - t_start, 0.0)
         if not place(key, role, req, t_start, lambda now, r=remaining: now + r, False, False):
+            queued_at[key] = float(t_start)
             queues[role].append((key, req, remaining, False))
 
     # 2. evaluated arrivals.
@@ -297,9 +328,11 @@ def simulate(
             i = job
             next_arrival_ptr[0] = i + 1
             role, req = arr_roles[i], arr_req[i]
+            job_meta[i] = {"job_id": str(arr_sn[i]), "arrival_time": float(arr_t[i])}
             pools[role].recent.append(req)
             # A.4: an arrival is tried at once and, if no node has room, joins the queue.
             if not place(i, role, req, now, lambda t, s=arr_svc[i]: t + s, True, True):
+                queued_at[i] = float(now)
                 queues[role].append((i, req, arr_svc[i], True))
     advance(t_end)
 
@@ -314,5 +347,5 @@ def simulate(
         policy=policy, latencies=lat, utilization_pct=float(util), active_node_hours=float(node_h),
         n_hn_evaluated=n_hn, energy_proxy=(node_h / n_hn * 1000) if n_hn else None,
         frag_series=frag_series, over_allocations=over_alloc, never_started=never_started,
-        n_nodes={r: p.n for r, p in pools.items()},
+        n_nodes={r: p.n for r, p in pools.items()}, placement_audit=placement_audit,
     )
