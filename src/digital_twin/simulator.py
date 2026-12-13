@@ -336,6 +336,21 @@ def simulate(
                 queues[role].append((i, req, arr_svc[i], True))
     advance(t_end)
 
+    # Preserve jobs still waiting at the end of the replay as right-censored queue records.
+    for role, q in queues.items():
+        for key, req, svc, is_eval in q:
+            meta = job_meta.get(key, {})
+            queued = key in queued_at
+            placement_audit.append({
+                "policy": policy, "job_id": str(meta.get("job_id", key)),
+                "role": role, "arrival_time": meta.get("arrival_time"),
+                "placement_time": None, "queued": queued, "queue_time": queued_at.get(key),
+                "waiting_time_s": float(t_end - queued_at[key]) if queued else None,
+                "waiting_right_censored_at_window_end": True,
+                "is_initial_state": not is_eval,
+                **{f"requested_{c}": float(v) for c, v in zip(req_cols, req)},
+                "selected_server": None,
+            })
     never_started = int(sum(1 for i in range(len(arr)) if i not in start_time))
     meas = (arr_t >= t_measure) & (arr_t < t_end)
     lat = np.array([start_time[i] - arr_t[i] for i in np.flatnonzero(meas) if i in start_time])
