@@ -61,12 +61,12 @@ for seed in args.seeds:
     paired["same_queue_status"] = paired["queued_reactive"].eq(paired["queued_forecast"])
     paired["waiting_time_delta_forecast_minus_reactive_s"] = (
         paired["waiting_time_s_forecast"] - paired["waiting_time_s_reactive"])
-    paired.to_csv(args.output_dir / f"rq3_paired_placement_audit_seed_{seed}.csv", index=False)
+    paired.to_csv(args.output_dir / f"rq3_paired_placement_audit_seed_{seed}.csv.gz", index=False)
     all_rows.append(paired)
     print(f"seed={seed}: {len(paired)} paired job records")
 
 combined = pd.concat(all_rows, ignore_index=True) if all_rows else pd.DataFrame()
-combined.to_csv(args.output_dir / "rq3_paired_placement_audit_all_runs.csv", index=False)
+combined.to_csv(args.output_dir / "rq3_paired_placement_audit_all_runs.csv.gz", index=False)
 metadata = {
     "seeds": args.seeds, "policies": ["Reactive-FGD", "Forecast-FGD"],
     "same_window_and_initial_state": True, "pool_sizing_target": SIZING_TARGET,

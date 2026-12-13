@@ -1,0 +1,30 @@
+{
+  "seeds": [
+    42,
+    43,
+    44,
+    45,
+    46,
+    47,
+    48,
+    49,
+    50,
+    51
+  ],
+  "policies": [
+    "Reactive-FGD",
+    "Forecast-FGD"
+  ],
+  "same_window_and_initial_state": true,
+  "pool_sizing_target": 0.9,
+  "forecast_source": "frozen_layer12.npz",
+  "forecast_sha256_verified": true,
+  "resource_dimensions": [
+    "cpu_request",
+    "gpu_request",
+    "rdma_request",
+    "memory_request",
+    "disk_request"
+  ],
+  "note": "Waiting times for jobs still queued at window end are right-censored, not completed waits. The two policies are replayed independently from the same initial state and arrivals; placement histories may diverge after their first different decision."
+}
