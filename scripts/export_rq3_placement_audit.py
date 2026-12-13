@@ -19,7 +19,7 @@ from digital_twin.simulator import simulate
 
 ap = argparse.ArgumentParser(description=__doc__)
 ap.add_argument("--results-dir", type=Path, default=RESULTS_DIR)
-ap.add_argument("--output-dir", type=Path, default=Path("results/placement_audit"))
+ap.add_argument("--output-dir", type=Path, default=RESULTS_DIR / "placement_audit")
 ap.add_argument("--seeds", type=int, nargs="*", default=RQ3_SEEDS)
 args = ap.parse_args()
 args.output_dir.mkdir(parents=True, exist_ok=True)
@@ -45,7 +45,7 @@ for seed in args.seeds:
     policy_rows = {}
     for policy in ("Reactive-FGD", "Forecast-FGD"):
         result = simulate(policy, w["initial"], w["arrivals"], pools, w["start"], w["measure"],
-                          w["end"], forecasts=forecasts if policy == "Forecast-FGD" else None)
+                          w["end"], forecasts=forecasts if policy == "Forecast-FGD" else None, audit=True)
         rows = result.placement_audit
         for row in rows:
             row["run_seed"] = seed

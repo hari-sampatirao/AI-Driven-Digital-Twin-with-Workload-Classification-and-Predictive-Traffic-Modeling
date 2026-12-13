@@ -174,7 +174,7 @@ class SimResult:
     over_allocations: int
     never_started: int
     n_nodes: dict
-    placement_audit: list
+    placement_audit: list = field(default_factory=list)   # filled only when simulate(audit=True)
 
 
 def simulate(
@@ -187,6 +187,7 @@ def simulate(
     t_end: float,
     forecasts: dict | None = None,
     record_frag: bool = False,
+    audit: bool = False,
 ) -> SimResult:
     """Replay one window under `policy`.
 
@@ -233,19 +234,31 @@ def simulate(
         nonlocal seq, over_alloc
         pool = pools[role]
         lookahead = lookahead_for(role, now) if allow_lookahead else None
-        before_free = pool.free.copy()
-        frag_before = pool.frag_share()
         node = choose_node(pool, policy, req, lookahead)
         if node is None:
             return False
-        available_before = before_free[node].copy()
-        util_before = np.divide(pool.cap - available_before, pool.cap, out=np.zeros_like(pool.cap), where=pool.cap > 0)
+        if audit:   # choose_node does not change free capacity, so this is the pre-placement state
+            frag_before = pool.frag_share()
+            available_before = pool.free[node].copy()
+            util_before = np.divide(pool.cap - available_before, pool.cap, out=np.zeros_like(pool.cap),
+                                    where=pool.cap > 0)
         pool.free[node] -= req
         pool.n_jobs[node] += 1
         if (pool.free[node] < -TOL).any():
             over_alloc += 1
         placed_on[job_id] = (role, node, req)
         start_time[job_id] = now
+        if audit:
+            record_placement(job_id, role, req, node, now, is_eval, lookahead,
+                             available_before, util_before, frag_before)
+        heapq.heappush(events, (release_at(now), 0, seq, job_id)); seq += 1
+        if record_frag and role == "HN":
+            frag_series.append((is_eval, pools["HN"].frag_share()))
+        return True
+
+    def record_placement(job_id, role, req, node, now, is_eval, lookahead, available_before, util_before,
+                         frag_before):
+        pool = pools[role]
         available_after = pool.free[node].copy()
         util_after = np.divide(pool.cap - available_after, pool.cap, out=np.zeros_like(pool.cap), where=pool.cap > 0)
         meta = job_meta.get(job_id, {})
@@ -266,10 +279,6 @@ def simulate(
             "fragmentation_after": float(pool.frag_share()),
             "forecast_vector": lookahead.tolist() if lookahead is not None else None,
         })
-        heapq.heappush(events, (release_at(now), 0, seq, job_id)); seq += 1
-        if record_frag and role == "HN":
-            frag_series.append((is_eval, pools["HN"].frag_share()))
-        return True
 
     # Utilization / active-node accounting for the HN pool, piecewise constant.
     hn = pools.get("HN")
@@ -337,7 +346,7 @@ def simulate(
     advance(t_end)
 
     # Preserve jobs still waiting at the end of the replay as right-censored queue records.
-    for role, q in queues.items():
+    for role, q in (queues.items() if audit else ()):
         for key, req, svc, is_eval in q:
             meta = job_meta.get(key, {})
             queued = key in queued_at

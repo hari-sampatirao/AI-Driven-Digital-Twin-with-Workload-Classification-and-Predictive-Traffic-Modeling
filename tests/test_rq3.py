@@ -91,3 +91,26 @@ def test_decision_rule_requires_every_run():
     d = rq3_scheduling.decide([run(50.0, 50.0 + 1e-14)] * 10, n_boot=100)
     assert d["paired_differences"]["Round-Robin"]["D_U"]["runs_tied"] == 10
     assert d["C3_U"]["contradicted"] is False
+
+
+def test_placement_audit_is_complete_and_does_not_change_results():
+    rng = np.random.default_rng(1)
+    arrivals = _toy_jobs(150, 0.0, rng)
+    init = _toy_jobs(5, -100.0, rng)
+    pools = {"HN": (np.array([16.0, 8.0, 16.0, 16.0, 16.0]), 3)}
+    fc = {sn: np.ones(5) for sn in arrivals["instance_sn"]}
+    for policy in ("Reactive-FGD", "Forecast-FGD"):
+        kw = dict(forecasts=fc if policy == "Forecast-FGD" else None)
+        plain = simulate(policy, init, arrivals, pools, 0.0, 100.0, 1000.0, **kw)
+        audited = simulate(policy, init, arrivals, pools, 0.0, 100.0, 1000.0, audit=True, **kw)
+        assert plain.placement_audit == []
+        np.testing.assert_array_equal(plain.latencies, audited.latencies)
+        assert plain.utilization_pct == audited.utilization_pct
+        rows = pd.DataFrame(audited.placement_audit)
+        assert rows["job_id"].is_unique
+        assert len(rows) == len(init) + len(arrivals)          # every job: placed or right-censored
+        placed = rows[rows["selected_server"].notna()]
+        assert (placed["waiting_time_s"] >= 0).all()
+        assert ((placed["available_before_gpu_request"] - placed["available_after_gpu_request"])
+                .round(9) == placed["requested_gpu_request"]).all()
+        assert not placed.loc[~placed["queued"], "waiting_time_s"].any()
